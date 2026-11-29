@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block head %}
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' }, chtml: { scale: 1.02 } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+{% endblock %}
+{% block content %}
+<p class="crumb"><a href="notes.html">← Lecture Notes</a></p>
+<div class="note-body">
+{% block note %}{% endblock %}
+</div>
+{% endblock %}

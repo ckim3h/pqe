@@ -1,0 +1,20 @@
+{# title: Ohm's law, conductivity, resistivity, resistance, mobility #}
+{% extends "note_base.html" %}
+{% block note %}
+<h1>Ohm's law <span lang="ko" style="font-weight: 500">(옴의 법칙)</span> and conductivity <span lang="ko" style="font-weight: 500">(전기전도도)</span></h1>
+<div class="eq">$$\mathbf{J} = \sigma\mathbf{E}$$</div>
+<p>$\sigma$ : conductivity</p>
+
+<h2>Resistivity <span lang="ko" style="font-weight: 500">(비저항)</span> and resistance <span lang="ko" style="font-weight: 500">(저항)</span></h2>
+<div class="eq">$$\rho_{\mathrm{R}} = \frac{1}{\sigma}$$</div>
+<p>$\rho_{\mathrm{R}}$ : resistivity</p>
+
+<h3>Resistor</h3>
+<figure><img src="assets/notes/resistor.webp" alt="A cylindrical resistor of length L, cross-sectional area A and resistivity ρ_R" width="700" height="487" loading="lazy"></figure>
+<div class="eq">$$V = IR, \quad\text{where } R = \rho_{\mathrm{R}}\frac{L}{A}.$$</div>
+
+<h2>Mobility <span lang="ko" style="font-weight: 500">(이동도)</span></h2>
+<div class="eq">$$\mathbf{v}_{\mathrm{d}} = \mu\mathbf{E}$$</div>
+<p>$\mu$ : mobility</p>
+<p>What is the conductivity of a material with charge density $\rho$ and mobility $\mu$?</p>
+{% endblock %}

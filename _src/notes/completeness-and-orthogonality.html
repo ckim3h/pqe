@@ -1,0 +1,33 @@
+{# title: Completeness and orthogonality: Cartesian 3-space and Hilbert space #}
+{% extends "note_base.html" %}
+{% block note %}
+<h1>Comparison between Cartesian 3-space and Hilbert space</h1>
+<div style="overflow-x: auto">
+<table>
+  <thead>
+    <tr><th></th><th>Cartesian 3-space</th><th>Hilbert space</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Basis</th>
+      <td>$\{\hat{x}_1, \hat{x}_2, \hat{x}_3\}$</td>
+      <td>$\{\psi_1(x), \psi_2(x), \psi_3(x), \ldots\}$</td></tr>
+    <tr><th scope="row">Completeness</th>
+      <td>For any $\vec{V}$,<br>$\vec{V} = V_1\hat{x}_1 + V_2\hat{x}_2 + V_3\hat{x}_3$</td>
+      <td>For any $f(x)$,<br>$f(x) = \displaystyle\sum_{n=1}^{\infty} c_n\psi_n(x)$</td></tr>
+    <tr><th scope="row">Inner product</th>
+      <td>$(\vec{V}, \vec{U}) = \|\vec{V}\|\|\vec{U}\|\cos\theta$<br>For orthonormal bases,<br>if $\vec{V} = V_1\hat{x}_1 + V_2\hat{x}_2 + V_3\hat{x}_3$ and $\vec{U} = U_1\hat{x}_1 + U_2\hat{x}_2 + U_3\hat{x}_3$,<br>$(\vec{V}, \vec{U}) = V_1U_1 + V_2U_2 + V_3U_3$</td>
+      <td>$(f, g) = \displaystyle\int_a^b f^*(x)\,g(x)\,dx$</td></tr>
+    <tr><th scope="row">Orthogonality</th>
+      <td>$(\vec{V}, \vec{U}) = 0$</td>
+      <td>$(f, g) = 0$</td></tr>
+    <tr><th scope="row">Orthonormality</th>
+      <td>$(\hat{x}_i, \hat{x}_j) = \delta_{ij}$</td>
+      <td>$(\psi_m, \psi_n) = \delta_{mn}$</td></tr>
+    <tr><th scope="row">Projection<br>(Fourier's trick)</th>
+      <td>$V_i = (\hat{x}_i, \vec{V})$</td>
+      <td>$c_m = (\psi_m, f)$</td></tr>
+  </tbody>
+</table>
+</div>
+<figure><img src="assets/notes/cartesian-vs-hilbert.svg" alt="Projection of a vector V onto the Cartesian unit vectors, compared with the projection of a function f onto orthonormal basis functions ψn in Hilbert space" width="900" height="470" loading="lazy"></figure>
+{% endblock %}

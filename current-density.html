@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current density | 서울대학교 유기전자•나노광학 연구실</title>
+<meta name="description" content="Lecture note by Prof. Changsoon Kim: Current density">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' }, chtml: { scale: 1.02 } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-title" href="index.html">Organic Electronics and Nanophotonics Laboratory</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul class="wrap">
+      <li><a href="index.html">Welcome</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="journals.html">Publications</a></li>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="notes.html" aria-current="page">Lecture Notes</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap ">
+<p class="crumb"><a href="notes.html">← Lecture Notes</a></p>
+<div class="note-body">
+<h1>Definition of current density <span lang="ko" style="font-weight: 500">(전류밀도)</span></h1>
+<p>Consider a swarm of charged particles, each carrying charge $q_i$ and moving with velocity $\mathbf{v}_i$.</p>
+<figure><img src="assets/notes/current-swarm.webp" alt="Charged particles moving with different velocities around a sphere of volume V centered at position r" width="1000" height="554" loading="lazy"></figure>
+<p>The (volume) current density is defined as</p>
+<div class="eq">$$\mathbf{J} = \lim_{V\to 0}\frac{\sum_i q_i\mathbf{v}_i}{V} \tag{1}$$</div>
+
+<h2>Current through a macroscopic surface</h2>
+<figure><img src="assets/notes/current-surface.webp" alt="Current density field lines J(r) passing through a surface S, with a small red frame on the surface" width="1000" height="752" loading="lazy"></figure>
+<p>For simplicity, let us assume that all charged particles carry the same charge $q$ and move with the same local velocity $\mathbf{v}$. In this case, we have</p>
+<div class="eq">$$\mathbf{J} = \lim_{V\to 0}\frac{\sum_i q_i\mathbf{v}_i}{V} = \lim_{V\to 0}\frac{Nq}{V}\mathbf{v} = \rho\mathbf{v},$$</div>
+<p>where $N$ is the number of particles in volume $V$ and $\rho$ is the volume charge density. The current through the red rectangular frame with infinitesimal area $d\mathbf{a}$ can be calculated by considering a close-up view of the region near the frame:</p>
+<figure><img src="assets/notes/current-box.webp" alt="Particles moving with velocity v through a box of length vΔt ending at the frame with area vector da" width="951" height="695" loading="lazy"></figure>
+<div class="eq">$$dI = \frac{\Delta Q}{\Delta t} = \frac{\rho\,(d\mathbf{a}\cdot\mathbf{v}\Delta t)}{\Delta t} = \rho\mathbf{v}\cdot d\mathbf{a} = \mathbf{J}\cdot d\mathbf{a}.$$</div>
+<p>The current through surface $\mathcal{S}$ is therefore</p>
+<div class="eq">$$I = \int_{\mathcal{S}} dI = \int_{\mathcal{S}}\mathbf{J}\cdot d\mathbf{a}. \tag{2}$$</div>
+
+<p><strong>Remark 1.</strong> When the charged particles do not have the same charge or the same velocity, $\mathbf{J}$ is still given by the same formula but with an appropriately defined average velocity $\mathbf{v}_{\text{avg}}$:</p>
+<div class="eq">$$\mathbf{J} = \rho\mathbf{v}_{\text{avg}},$$</div>
+<p>and $I$ is still given by Eq. (2).</p>
+
+<p><strong>Remark 2.</strong> The definition of $\mathbf{J}$, Eq. (1), describing the current of charges can be generalized to define volume densities of current for other quantities. For example, the energy current density per volume is</p>
+<div class="eq">$$\mathbf{J}_{\text{E}} = \lim_{V\to 0}\frac{\sum_i E_i\mathbf{v}_i}{V},$$</div>
+<p>where $E_i$ is the energy of the $i$th particle, and the number current density per volume is</p>
+<div class="eq">$$\mathbf{J}_{\#} = \lim_{V\to 0}\frac{\sum_i \mathbf{v}_i}{V}.$$</div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="https://convergence.snu.ac.kr/" class="footer-logo"><img src="assets/img/snu-convergence-logo.webp" alt="Seoul National University, Graduate School of Convergence Science and Technology" width="236" height="57"></a>
+    <div class="footer-social">
+      <a href="https://twitter.com/oenl_snu" aria-label="OEN Lab on X">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/oen.lab.snu/" aria-label="OEN Lab on Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+  <p class="wrap footer-copy">© Organic Electronics and Nanophotonics Laboratory, Seoul National University</p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+<!-- Visitor statistics: paste the GoatCounter (or other) snippet here once an account is set up. -->
+</body>
+</html>

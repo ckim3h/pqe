@@ -1,0 +1,99 @@
+"""Build the OEN Lab website.
+
+Usage:  python3 _src/build.py
+Reads _src/templates, _src/pages, _src/notes and _src/data, and writes the
+finished .html files to the repository root (which GitHub Pages serves).
+"""
+import os, re, yaml
+from jinja2 import Environment, FileSystemLoader
+
+SRC = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.dirname(SRC)
+KO = "서울대학교 유기전자•나노광학 연구실"
+
+NAV = [
+    ("index.html", "Welcome", "home"),
+    ("research.html", "Research", "research"),
+    ("people.html", "People", "people"),
+    ("journals.html", "Publications", "pubs"),
+    ("photos.html", "Photos", "photos"),
+    ("notes.html", "Lecture Notes", "notes"),
+    ("contact.html", "Contact", "contact"),
+]
+
+PAGES = {
+    # file: (nav key, <title>, meta description)
+    "index.html": ("home", f"Organic Electronics and Nanophotonics Laboratory, SNU {KO}",
+                   "OEN Lab at Seoul National University, led by Prof. Changsoon Kim: integrated photonics for trapped-ion quantum computers, chiral optoelectronics by AI inverse design, OLEDs and perovskite LEDs. 김창순 교수 연구실."),
+    "research.html": ("research", f"Research | {KO}",
+                      "Research at OEN Lab, SNU: integrated optics for trapped-ion quantum computers (이온트랩 양자컴퓨터), chiral optoelectronics (카이랄 광전자소자), organic and perovskite LEDs and solar cells."),
+    "people.html": ("people", f"김창순 Changsoon Kim | {KO}",
+                    "Prof. Changsoon Kim (김창순), students and alumni of the Organic Electronics and Nanophotonics Laboratory, Seoul National University."),
+    "journals.html": ("pubs", f"Publications | {KO}",
+                      "Journal publications of the OEN Lab, Seoul National University: chiral photodetectors, circularly polarized OLEDs, ion-trap photonics, perovskite and organic optoelectronics."),
+    "conferences.html": ("pubs", f"Conference presentations | {KO}",
+                         "Recent conference presentations of the OEN Lab, Seoul National University."),
+    "photos.html": ("photos", f"Photos & News | {KO}", "Photos and news of the OEN Lab, Seoul National University."),
+    "notes.html": ("notes", f"Lecture Notes | {KO}",
+                   "Lecture notes by Prof. Changsoon Kim: electromagnetism and introduction to nanoscience (전자기학, 나노과학기술입문)."),
+    "contact.html": ("contact", f"Contact | {KO}", "Contact and location of the OEN Lab: 서울대학교 관악캠퍼스 18동, 광교캠퍼스 D동."),
+}
+
+SLIDES = [
+    ("slide-1.webp", "Inverse design methods: evolutionary search and topology optimization"),
+    ("slide-2.webp", "Duality between electric and magnetic dipoles"),
+    ("slide-3.webp", "Students running simulations in the OEN Lab"),
+    ("slide-4.webp", "Optical measurement setup in the OEN Lab"),
+    ("slide-5.webp", "Electron micrograph of a nanostructure and a device in a measurement holder"),
+    ("slide-6.webp", "Measuring a light-emitting device in the lab"),
+    ("slide-7.webp", "Simulated field distributions for ideal and realistic chiral device geometries"),
+]
+
+
+def load(name):
+    with open(os.path.join(SRC, "data", name), encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def bold_pi(s):
+    return re.sub(r"Changsoon Kim", "<strong>Changsoon Kim</strong>", s)
+
+
+env = Environment(loader=FileSystemLoader([os.path.join(SRC, "templates"), os.path.join(SRC, "pages"), os.path.join(SRC, "notes")]),
+                  autoescape=False, trim_blocks=True, lstrip_blocks=True)
+env.filters["bold_pi"] = bold_pi
+
+journals = load("journals.yaml")
+ctx = dict(
+    nav=NAV, root="", slides=SLIDES, people=load("people.yaml"), conferences=load("conferences.yaml"),
+    journals_main=[p for p in journals if p.get("group", "main") == "main"],
+    journals_prior=[p for p in journals if p.get("group") == "prior"],
+)
+
+
+def write(fname, html):
+    with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
+        f.write(html)
+    print("wrote", fname)
+
+
+for fname, (key, title, desc) in PAGES.items():
+    write(fname, env.get_template(fname).render(ctx, active=key, title=title, description=desc))
+
+# Lecture note pages: _src/notes/<name>.html, first line "{# title: ... #}"
+notes_dir = os.path.join(SRC, "notes")
+if os.path.isdir(notes_dir):
+    for fname in sorted(os.listdir(notes_dir)):
+        if not fname.endswith(".html") or fname.startswith("_"):
+            continue
+        with open(os.path.join(notes_dir, fname), encoding="utf-8") as f:
+            first = f.readline()
+        m = re.search(r"title:\s*(.+?)\s*#\}", first)
+        t = m.group(1) if m else fname
+        write(fname, env.get_template(fname).render(ctx, active="notes", title=f"{t} | {KO}",
+                                                    description=f"Lecture note by Prof. Changsoon Kim: {t}"))
+
+# Old Wix address /publications keeps working
+write("publications.html", '<!doctype html><meta charset="utf-8"><title>Publications</title>'
+      '<meta http-equiv="refresh" content="0; url=journals.html"><link rel="canonical" href="journals.html">'
+      '<a href="journals.html">Publications</a>')

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple harmonic oscillators | 서울대학교 유기전자•나노광학 연구실</title>
+<meta name="description" content="Lecture note by Prof. Changsoon Kim: Simple harmonic oscillators">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' }, chtml: { scale: 1.02 } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-title" href="index.html">Organic Electronics and Nanophotonics Laboratory</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul class="wrap">
+      <li><a href="index.html">Welcome</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="journals.html">Publications</a></li>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="notes.html" aria-current="page">Lecture Notes</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap ">
+<p class="crumb"><a href="notes.html">← Lecture Notes</a></p>
+<div class="note-body">
+<h1>Simple harmonic oscillators</h1>
+<h2 style="margin-top: 8px">The equation of motion</h2>
+<p>Newton's equation for a harmonic oscillator with mass $m$, damping coefficient $b$, spring constant $k$ under force $f(t)$ is</p>
+<figure><img src="assets/notes/spring-mass.webp" alt="A mass m attached to a wall by a spring with spring constant k" width="800" height="299" loading="lazy"></figure>
+<div class="eq">$$\sum F = -kx - b\dot{x} + f(t) = m\ddot{x}. \tag{1}$$</div>
+<p>Dividing Eq. (1) by $m$ and rearranging,</p>
+<div class="eq">$$\ddot{x} + 2\beta\dot{x} + \omega_0^2 x = g(t), \tag{2}$$</div>
+<p>where</p>
+<ul>
+  <li>$\beta = \dfrac{b}{2m}$ is the damping parameter,</li>
+  <li>$\omega_0 = \sqrt{\dfrac{k}{m}}$ is the characteristic angular frequency, and</li>
+  <li>$g(t) = \dfrac{f(t)}{m}$.</li>
+</ul>
+<p>Eq. (2) can easily be solved using MATLAB. Let us first define a state vector</p>
+<div class="eq">$$\mathbf{x} \equiv \begin{bmatrix} x(t)\\ \dot{x}(t)\end{bmatrix} \equiv \begin{bmatrix} \mathrm{x}_1\\ \mathrm{x}_2\end{bmatrix}. \tag{3}$$</div>
+<p>Then, it follows that</p>
+<div class="eq">$$\dot{\mathbf{x}} = \begin{bmatrix} \dot{x}(t)\\ \ddot{x}(t)\end{bmatrix} = \begin{bmatrix} \mathrm{x}_2\\ -\omega_0^2 x(t) - 2\beta\dot{x}(t) + g(t)\end{bmatrix} \tag{4}$$</div>
+<div class="eq">$$\qquad = {\color{blue}\begin{bmatrix} \mathrm{x}_2\\ -\omega_0^2\mathrm{x}_1 - 2\beta\mathrm{x}_2 + g(t)\end{bmatrix} \equiv \begin{bmatrix} \dot{\mathrm{x}}_1\\ \dot{\mathrm{x}}_2\end{bmatrix}} \tag{5}$$</div>
+<p>In MATLAB, Eq. (5), which expresses the derivative of $\mathbf{x}$ in terms of $\mathbf{x}$, is defined by a function:</p>
+<pre><code>function dx = oscillator(t, x, omega_0, beta, g)
+dx = zeros(2,1); % a column vector
+dx(1) = x(2);
+dx(2) = -2*beta*x(2)-omega_0^2*x(1)+g;</code></pre>
+<p>Copy and paste the above code, and save it as <code>oscillator.m</code>. Now, let us numerically observe how the harmonic oscillator behaves under three different types of $g(t)$.</p>
+
+<h2>1. Unforced oscillations</h2>
+<p>Unforced oscillations mean $g(t) = 0$. Let us assume that $\omega_0 = 2\pi$, $\beta = 0$, and the following initial condition:</p>
+<div class="eq">$$\mathbf{x}(0) = \begin{bmatrix} x(0)\\ \dot{x}(0)\end{bmatrix} = \begin{bmatrix} 1\\ 0\end{bmatrix}. \tag{6}$$</div>
+<p>Copy and paste the following code, and save it as, for example, <code>SHO_unforced.m</code>.</p>
+<pre><code>omega_0 = 2*pi;
+beta = 0.0;
+t_max = 10; % the simulation runs for 0 &lt;= t &lt;= t_max
+x1_0 = 1; % initial condition: x(0)=0
+x2_0 = 0; % initial contition: x'(0)=0
+[T,X] = ode45(@(t,x)oscillator(t, x, omega_0, beta, 0), [0 t_max], [x1_0 x2_0]);
+plot(T, X(:,1))
+xlabel('time')
+ylabel('x(t)')</code></pre>
+<p>Place <code>oscillator.m</code> and <code>SHO_unforced.m</code> into a folder, and run <code>SHO_unforced.m</code>.</p>
+<p>Is the obtained $x(t)$ consistent with the initial condition? What is the frequency of the oscillation?</p>
+<p>Repeat the simulation with different values of $\beta$, and see how $x(t)$ is influenced by $\beta$.</p>
+
+<h2>2. Forced oscillations: step driving force</h2>
+<p>In this case, $g(t) = u(t)$, where $u(t)$ is the step function:</p>
+<div class="eq">$$g(t) = u(t) \equiv \begin{cases} 0, & \text{when } t &lt; 0\\ 1, & \text{when } t \ge 0.\end{cases} \tag{7}$$</div>
+<p>Copy and paste the following code, and save it as, for example, <code>SHO_forced_step.m</code>.</p>
+<pre><code>omega_0=2*pi;
+beta=0.5;
+t_max = 20; % the simulation runs for 0 &lt;= t &lt;= t_max
+x1_0 = 0; % initial condition: x(0) = 0.
+x2_0 = 0.0; % initial condition: x'(0) = 0.
+[T,X] = ode45(@(t,x)oscillator(t,x, omega_0,beta, 1), [0 t_max], [x1_0 x2_0]);
+plot(T, X(:,1)),
+xlabel('time')
+ylabel('x(t)')</code></pre>
+<p>Run <code>SHO_forced_step.m</code>. What is the steady-state value of $x(t)$? Is it equal to the steady-state value that can be calculated from Eq. (2)? What is the frequency of the initial oscillations (the transient response for this case) observed in early time? How does $\beta$ affect the time taken for $x(t)$ to reach the steady state value?</p>
+
+<h2>3. Forced oscillations: sinusoidal driving force</h2>
+<p>In this case, $g(t) = \cos\omega t\, u(t)$. Copy and paste the following code, and save it as, for example, <code>SHO_forced_sinusoidal.m</code>.</p>
+<pre><code>omega_0=2*pi;
+beta=0.1;
+omega =1; % frequency of g(t)
+t_max = 2*pi/omega*15; % the simulation runs for 0 &lt;= t &lt;= t_max
+x1_0 = 0; % initial condition x(0) = 0.
+x2_0 = 0.0; % initial condition x'(0) = 0.
+[T, X] = ode45(@(t,x)oscillator(t, x, omega_0, beta, cos(omega*t)), [0 t_max], [x1_0 x2_0]);
+h1 = plot(T, X(:,1), 'linewidth', 2),
+hold on;
+plot(T, cos(omega*T)*max(X(:,1)), 'r', 'linewidth', 2)
+grid on;
+h2 = legend('x(t)', 'g(t)')
+h2.FontSize = 15;
+xlabel('time', 'fontsize', 15)
+ax = ancestor(h1, 'axes')
+ax.XAxis.FontSize = 15;
+ax.YAxis.FontSize = 15;</code></pre>
+<p>Run <code>SHO_forced_sinusoidal.m</code> for different values of $\omega$ and $\beta$. Interestingly, and importantly, you will see that the steady-state $x(t)$ is also sinusoidal with an angular frequency $\omega$, which is equal to the angular frequency of $g(t)$. For example, $x(t)$ for $\omega_0 = 2\pi$, $\beta = 0.1$ and $\omega = 1$ is shown below, along with $g(t)$.</p>
+<figure><img src="assets/notes/sho-sinusoidal-response.webp" alt="Simulated x(t) and g(t) for ω0 = 2π, β = 0.1 and ω = 1: an irregular transient response that settles into a sinusoidal steady-state response at the driving frequency" width="1568" height="836" loading="lazy"></figure>
+<p>For different values of $\beta$, plot the amplitude and the phase of the steady-state $x(t)$ versus $\omega$. That is, when the steady-state $x(t)$ is written as</p>
+<div class="eq">$$x_{\text{ss}} = A\cos(\omega t - \delta), \tag{8}$$</div>
+<p>plot $A$ and $\delta$ versus $\omega$.</p>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="https://convergence.snu.ac.kr/" class="footer-logo"><img src="assets/img/snu-convergence-logo.webp" alt="Seoul National University, Graduate School of Convergence Science and Technology" width="236" height="57"></a>
+    <div class="footer-social">
+      <a href="https://twitter.com/oenl_snu" aria-label="OEN Lab on X">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/oen.lab.snu/" aria-label="OEN Lab on Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+  <p class="wrap footer-copy">© Organic Electronics and Nanophotonics Laboratory, Seoul National University</p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+<!-- Visitor statistics: paste the GoatCounter (or other) snippet here once an account is set up. -->
+</body>
+</html>

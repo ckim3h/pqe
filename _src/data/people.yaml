@@ -1,0 +1,65 @@
+students:
+  - name: HyeonJeong Ryu
+    kname: 류현정
+    program: Ph.D. Program
+    email: hss07228@snu.ac.kr
+    photo: hyeonjeong-ryu.webp
+  - name: Kyung Ryoul Park
+    kname: 박경률
+    program: M.S./Ph.D. Program
+    email: phantom456@snu.ac.kr
+    photo: kyung-ryoul-park.webp
+  - name: Sangsub Kim
+    kname: 김상섭
+    program: M.S./Ph.D. Program
+    email: tjqtjq21@gmail.com
+    photo: sangsub-kim.webp
+  - name: Sangseung Park
+    kname: 박상승
+    program: Ph.D. Program
+    email: sspsp@snu.ac.kr
+    photo: sangseung-park.webp
+  - name: Marina Chirkova
+    kname: ""
+    program: Ph.D. Program
+    email: imay2508@snu.ac.kr
+    photo: marina-chirkova.webp
+  - name: Jewoong Lee
+    kname: 이제웅
+    program: M.S./Ph.D. Program (MSE, SNU)
+    note: Co-advised with <a href="https://www.mvsmlab.com/">Prof. In-Suk Choi</a>
+    email: jewoong415@gmail.com
+    photo: jewoong-lee.webp
+  - name: Ahyun Shin
+    kname: 신아현
+    program: M.S. Program (MSE, SNU)
+    note: Co-advised with <a href="https://www.mvsmlab.com/">Prof. In-Suk Choi</a>
+    email: ahshin@snu.ac.kr
+    photo: ahyun-shin.webp
+  - name: Kibum Song
+    kname: 송기범
+    program: Ph.D. Program
+    email: kibumsong413@snu.ac.kr
+    photo: kibum-song.webp
+
+alumni:
+  - [Eunsol Lee (<a href="https://www.mvsmlab.com/">jointly advised</a>), "Ph.D., February 2025", SK Hynix]
+  - [Junhyun Lee, "M.S., February 2025", Samsung Display]
+  - [Vlada Mun, "M.S., August 2025", Samsung Electronics]
+  - [Yongmoon Lee 이용문, "Ph.D., February 2024", Samsung Display]
+  - [Jun Ki Jeong 정준기, "M.S., August 2023", Samsung Display]
+  - [Sunghoon Han 한성훈, "Ph.D., August 2022", Hanwha Qcells GmbH]
+  - [Jaegang Jo 조재강, "M.S., February 2022", LG Display]
+  - [Hyungchae Kim 김형채, "Ph.D., February 2020", Samsung Electronics]
+  - [Sukgyun Cha 차석균, "Ph.D., August 2019", SK Hynix]
+  - [Yoonseok Ka 가윤석, "Ph.D., August 2019", '<a href="https://twitter.com/oenl_snu/status/1171434418864443392">융합과학기술대학원 우수논문상 수상</a> | Samsung Display']
+  - [Jongcheon Lee 이종천, "Ph.D., August 2019", Samsung Display]
+  - [Eunho Cho 조은호, "M.S., February 2019", Samsung Electronics]
+  - [Chanjae Park 박찬재, "M.S., August 2018", Samsung Display]
+  - [Seunggon Shin 신승곤, "M.S., February 2018", ""]
+  - [Seojun Lee 이서준, "M.S., February 2017", SK Hynix]
+  - [Hyejin Hwang 황혜진, "M.S., February 2017", Samsung Electronics]
+  - [Youngkwun 김영균, "M.S., August 2016", Apple]
+  - [Minjeong Cha 차민정, "M.S., August 2014", University of Michigan]
+  - [Jaemin Kim 김재민, "M.S., February 2014", University of Toronto]
+  - [Jaeha Lee 이재하, "M.S., August 2013", Samsung Electronics]

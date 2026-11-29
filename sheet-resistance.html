@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet resistance | 서울대학교 유기전자•나노광학 연구실</title>
+<meta name="description" content="Lecture note by Prof. Changsoon Kim: Sheet resistance">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' }, chtml: { scale: 1.02 } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-title" href="index.html">Organic Electronics and Nanophotonics Laboratory</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul class="wrap">
+      <li><a href="index.html">Welcome</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="journals.html">Publications</a></li>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="notes.html" aria-current="page">Lecture Notes</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap ">
+<p class="crumb"><a href="notes.html">← Lecture Notes</a></p>
+<div class="note-body">
+<h1>Sheet resistance <span lang="ko" style="font-weight: 500">(면저항)</span></h1>
+<p>What is the resistance between point A and point B?</p>
+<figure><img src="assets/notes/sheet-1.webp" alt="A patterned ITO strip on a glass substrate, with points A and B at its two ends" width="1000" height="756" loading="lazy"></figure>
+<p>Consider the resistor shown below.</p>
+<figure><img src="assets/notes/sheet-2.webp" alt="A rectangular resistor with resistivity ρ_R, thickness t, width w and length l" width="1000" height="665" loading="lazy"></figure>
+<p>Resistance from the front face to the rear face is</p>
+<div class="eq">$$\begin{aligned} R &= \rho_{\mathrm{R}}\frac{l}{tw} = {\color{red}\frac{\rho_{\mathrm{R}}}{t}}\,{\color{blue}\frac{l}{w}}\\ &= {\color{red}R_{\mathrm{sh}}}\,{\color{blue}\frac{l}{w}}\end{aligned}$$</div>
+<p>= <span style="color: #D00">(Sheet resistance)</span> × <span style="color: #1f3fd0">(the number of squares this resistor can be cut into)</span></p>
+<p>The unit of sheet resistance is $\Omega/\text{sq}$, which is essentially $\Omega$.</p>
+<p>For our related research, <a href="https://doi.org/10.1016/j.orgel.2019.105437">click here</a>.</p>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="https://convergence.snu.ac.kr/" class="footer-logo"><img src="assets/img/snu-convergence-logo.webp" alt="Seoul National University, Graduate School of Convergence Science and Technology" width="236" height="57"></a>
+    <div class="footer-social">
+      <a href="https://twitter.com/oenl_snu" aria-label="OEN Lab on X">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/oen.lab.snu/" aria-label="OEN Lab on Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+  <p class="wrap footer-copy">© Organic Electronics and Nanophotonics Laboratory, Seoul National University</p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+<!-- Visitor statistics: paste the GoatCounter (or other) snippet here once an account is set up. -->
+</body>
+</html>

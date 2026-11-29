@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamental theorems for divergence and curl | 서울대학교 유기전자•나노광학 연구실</title>
+<meta name="description" content="Lecture note by Prof. Changsoon Kim: Fundamental theorems for divergence and curl">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' }, chtml: { scale: 1.02 } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-title" href="index.html">Organic Electronics and Nanophotonics Laboratory</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul class="wrap">
+      <li><a href="index.html">Welcome</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="journals.html">Publications</a></li>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="notes.html" aria-current="page">Lecture Notes</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap ">
+<p class="crumb"><a href="notes.html">← Lecture Notes</a></p>
+<div class="note-body">
+<h1>The fundamental theorem for divergences <span class="muted" style="font-weight: 500">(Divergence theorem, Gauss's theorem)</span></h1>
+<figure>
+  <img src="assets/notes/purcell-divergence-theorem.webp" alt="A volume 𝒱 bounded by surface 𝒮 is divided into two parts 𝒱₁ and 𝒱₂ by a diaphragm D, and then into many small cells 𝒱ᵢ" width="1400" height="304" loading="lazy">
+  <figcaption>Images are from E. M. Purcell, <a href="https://www.amazon.com/gp/product/B00ZFM3IZW">Electricity and Magnetism</a>.</figcaption>
+</figure>
+<div class="eq">$$\oint_{\mathcal{S}}\mathbf{v}\cdot d\mathbf{a} = \oint_{\mathcal{S}_1}\mathbf{v}\cdot d\mathbf{a} + \oint_{\mathcal{S}_2}\mathbf{v}\cdot d\mathbf{a} = \sum_i^N \oint_{\mathcal{S}_i}\mathbf{v}\cdot d\mathbf{a} = \sum_i^{\color{red}\infty} \color{blue}{\underbrace{\oint_{\mathcal{S}_i}\mathbf{v}\cdot d\mathbf{a}}_{\color{red}\to\, 0}}$$</div>
+<p>Recalling the definition of divergence,</p>
+<div class="eq">$$\nabla\cdot\mathbf{v} = \lim_{V\to 0}\frac{\oint_{\mathcal{S}}\mathbf{v}\cdot d\mathbf{a}}{V} \quad\longrightarrow\quad \color{blue}{\oint_{\mathcal{S}_i}\mathbf{v}\cdot d\mathbf{a} = (\nabla\cdot\mathbf{v})\,d\tau}$$</div>
+<div class="eq">$$\Rightarrow\quad \oint_{\mathcal{S}}\mathbf{v}\cdot d\mathbf{a} = \int_{\mathcal{V}}(\nabla\cdot\mathbf{v})\,d\tau$$</div>
+
+<h2>The fundamental theorem for curls <span class="muted" style="font-weight: 500">(Stokes' theorem)</span></h2>
+<figure>
+  <img src="assets/notes/purcell-stokes-theorem.webp" alt="A surface 𝒮 bounded by path 𝒫 is divided by a bridge B into two loops 𝒫₁ and 𝒫₂, and then into many small patches with area vectors aᵢ" width="1400" height="276" loading="lazy">
+  <figcaption>Images are from E. M. Purcell, <a href="https://www.amazon.com/gp/product/B00ZFM3IZW">Electricity and Magnetism</a>.</figcaption>
+</figure>
+<div class="eq">$$\oint_{\mathcal{P}}\mathbf{v}\cdot d\mathbf{l} = \oint_{\mathcal{P}_1}\mathbf{v}\cdot d\mathbf{l} + \oint_{\mathcal{P}_2}\mathbf{v}\cdot d\mathbf{l} = \sum_i^N \oint_{\mathcal{P}_i}\mathbf{v}\cdot d\mathbf{l} = \sum_i^{\color{red}\infty} \color{blue}{\underbrace{\oint_{\mathcal{P}_i}\mathbf{v}\cdot d\mathbf{l}}_{\color{red}\to\, 0}}$$</div>
+<p>Recalling the definition of curl,</p>
+<div class="eq">$$(\nabla\times\mathbf{v})\cdot\hat{\mathbf{n}} = \lim_{a\to 0}\frac{\oint_{\mathcal{P}}\mathbf{v}\cdot d\mathbf{l}}{a} \quad\longrightarrow\quad \color{blue}{\oint_{\mathcal{P}_i}\mathbf{v}\cdot d\mathbf{l} = (\nabla\times\mathbf{v})\cdot\hat{\mathbf{n}}\,da}$$</div>
+<div class="eq">$$\Rightarrow\quad \int_{\mathcal{S}}(\nabla\times\mathbf{v})\cdot d\mathbf{a} = \oint_{\mathcal{P}}\mathbf{v}\cdot d\mathbf{l}$$</div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="https://convergence.snu.ac.kr/" class="footer-logo"><img src="assets/img/snu-convergence-logo.webp" alt="Seoul National University, Graduate School of Convergence Science and Technology" width="236" height="57"></a>
+    <div class="footer-social">
+      <a href="https://twitter.com/oenl_snu" aria-label="OEN Lab on X">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/oen.lab.snu/" aria-label="OEN Lab on Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+  <p class="wrap footer-copy">© Organic Electronics and Nanophotonics Laboratory, Seoul National University</p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+<!-- Visitor statistics: paste the GoatCounter (or other) snippet here once an account is set up. -->
+</body>
+</html>

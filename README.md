@@ -1,0 +1,28 @@
+# OEN Lab website
+
+서울대학교 유기전자•나노광학 연구실 웹사이트 (oenl.snu.ac.kr). GitHub Pages로 바로 게시할 수 있는 정적 사이트입니다.
+
+## 폴더 구성
+
+- `*.html` : 게시되는 페이지 (직접 고치지 말고 아래 원본을 고친 뒤 다시 빌드)
+- `assets/css/site.css` : 글꼴, 색, 간격 등 사이트 전체 디자인
+- `assets/` : 사진, 논문 그림, 동영상, 강의노트 그림
+- `_src/data/journals.yaml` : 논문 목록 (맨 위에 한 항목 추가하면 끝)
+- `_src/data/conferences.yaml` : 학회 발표 목록
+- `_src/data/people.yaml` : 학생, 졸업생 목록
+- `_src/pages/` : 각 페이지 본문
+- `_src/notes/` : 강의노트 (MathJax, LaTeX 수식)
+- `_src/build.py` : 위 원본으로 html 파일을 만드는 스크립트
+
+## 수정 후 다시 만들기
+
+```
+python3 _src/build.py
+```
+
+(Python 3에 `pyyaml`, `jinja2`가 필요합니다: `pip install pyyaml jinja2`)
+
+## 게시
+
+GitHub 저장소에 이 폴더 전체를 올리고 Settings > Pages에서 main 브랜치 루트를 선택하면 됩니다.
+`oenl.snu.ac.kr` 주소를 연결하려면 저장소에 `CNAME` 파일(내용: `oenl.snu.ac.kr`)을 추가하고, 학교에 해당 주소의 연결 대상을 `<계정>.github.io`로 바꿔 달라고 신청합니다.

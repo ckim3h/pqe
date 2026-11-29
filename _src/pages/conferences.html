@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Publications</h1>
+<nav class="subnav" aria-label="Publication type">
+  <a href="journals.html">Journals</a>
+  <a href="conferences.html" aria-current="page">Conferences</a>
+</nav>
+<h2 style="margin-top: 8px">Recent conference presentations</h2>
+<ul class="pubs">
+{% for p in conferences %}
+<li class="pub conf">
+  <div class="ptitle">{{ p.title }}</div>
+  <div class="pauthors">{{ p.authors|bold_pi }}</div>
+  <div class="pvenue">{{ p.venue }}, {{ p.year }}</div>
+</li>
+{% endfor %}
+</ul>
+{% endblock %}

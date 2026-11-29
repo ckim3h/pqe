@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Professor</h1>
+<div class="prof">
+  <div class="prof-photo"><img src="assets/people/changsoon-kim.webp" alt="Prof. Changsoon Kim" width="190" height="242"></div>
+  <div class="prof-info">
+    <p class="name">Changsoon Kim 김창순</p>
+    <p><strong>Professor</strong></p>
+    <p><a href="https://convergence.snu.ac.kr/page/intl_inf_intro.php">Department of Intelligence and Information</a></p>
+    <p>Seoul National University</p>
+    <p><a href="mailto:changsoon@snu.ac.kr">changsoon@snu.ac.kr</a></p>
+  </div>
+
+</div>
+
+
+<p class="bio"><strong>Changsoon Kim</strong> received the B.S. degree from Seoul National University (서울대학교), and the M.A. and Ph.D. degrees from Princeton University, all in electrical engineering. His doctoral work, performed in the <a href="http://umich.edu/~ocm/">Optoelectronic Components and Materials Group</a>, focused on the development of room-temperature, dry techniques capable of patterning metallic electrodes and organic semiconductors, and their applications to various organic electronic devices, such as organic light-emitting diodes (OLEDs), organic solar cells, organic triodes, and organic thin-film transistors. After the doctoral study, he joined the <a href="http://mist.pratt.duke.edu">Multifunctional Integrated Systems Technology Group</a> at Duke University as postdoctoral research associate, and was later promoted to research scientist, to work on (i) the system-level engineering and optical aspects of <a href="research.html">trapped-ion quantum computation</a> and (ii) plasmonics and nanophotonics focused on the performance enhancement of organic optoelectronic devices. By converging the expertise in device physics, nanophotonics, and nanofabrication, his research at Seoul National University aims to develop integrated optics and electronics for ion-trap quantum computers (양자컴퓨터) and innovative optoelectronic devices.</p>
+
+<h2 id="students">Students</h2>
+<ul class="students">
+{% for s in people.students %}
+  <li class="student">
+    <img src="assets/people/{{ s.photo }}" alt="{{ s.name }}" width="150" height="190" loading="lazy">
+    <span class="sname">{{ s.name }}{% if s.kname %} {{ s.kname }}{% endif %}</span>
+    {{ s.program }}<br>
+    {% if s.note %}<span class="note">{{ s.note }}</span><br>{% endif %}
+    <a href="mailto:{{ s.email }}">{{ s.email }}</a>
+  </li>
+{% endfor %}
+</ul>
+
+<h2>Alumni</h2>
+<table class="alumni">
+  <tbody>
+  {% for a in people.alumni %}
+    <tr><td>{{ a[0] }}</td><td>{{ a[1] }}</td><td>{{ a[2] }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

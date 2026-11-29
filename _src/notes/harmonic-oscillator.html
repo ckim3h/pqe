@@ -1,0 +1,85 @@
+{# title: Simple harmonic oscillators #}
+{% extends "note_base.html" %}
+{% block note %}
+<h1>Simple harmonic oscillators</h1>
+<h2 style="margin-top: 8px">The equation of motion</h2>
+<p>Newton's equation for a harmonic oscillator with mass $m$, damping coefficient $b$, spring constant $k$ under force $f(t)$ is</p>
+<figure><img src="assets/notes/spring-mass.webp" alt="A mass m attached to a wall by a spring with spring constant k" width="800" height="299" loading="lazy"></figure>
+<div class="eq">$$\sum F = -kx - b\dot{x} + f(t) = m\ddot{x}. \tag{1}$$</div>
+<p>Dividing Eq. (1) by $m$ and rearranging,</p>
+<div class="eq">$$\ddot{x} + 2\beta\dot{x} + \omega_0^2 x = g(t), \tag{2}$$</div>
+<p>where</p>
+<ul>
+  <li>$\beta = \dfrac{b}{2m}$ is the damping parameter,</li>
+  <li>$\omega_0 = \sqrt{\dfrac{k}{m}}$ is the characteristic angular frequency, and</li>
+  <li>$g(t) = \dfrac{f(t)}{m}$.</li>
+</ul>
+<p>Eq. (2) can easily be solved using MATLAB. Let us first define a state vector</p>
+<div class="eq">$$\mathbf{x} \equiv \begin{bmatrix} x(t)\\ \dot{x}(t)\end{bmatrix} \equiv \begin{bmatrix} \mathrm{x}_1\\ \mathrm{x}_2\end{bmatrix}. \tag{3}$$</div>
+<p>Then, it follows that</p>
+<div class="eq">$$\dot{\mathbf{x}} = \begin{bmatrix} \dot{x}(t)\\ \ddot{x}(t)\end{bmatrix} = \begin{bmatrix} \mathrm{x}_2\\ -\omega_0^2 x(t) - 2\beta\dot{x}(t) + g(t)\end{bmatrix} \tag{4}$$</div>
+<div class="eq">$$\qquad = {\color{blue}\begin{bmatrix} \mathrm{x}_2\\ -\omega_0^2\mathrm{x}_1 - 2\beta\mathrm{x}_2 + g(t)\end{bmatrix} \equiv \begin{bmatrix} \dot{\mathrm{x}}_1\\ \dot{\mathrm{x}}_2\end{bmatrix}} \tag{5}$$</div>
+<p>In MATLAB, Eq. (5), which expresses the derivative of $\mathbf{x}$ in terms of $\mathbf{x}$, is defined by a function:</p>
+<pre><code>function dx = oscillator(t, x, omega_0, beta, g)
+dx = zeros(2,1); % a column vector
+dx(1) = x(2);
+dx(2) = -2*beta*x(2)-omega_0^2*x(1)+g;</code></pre>
+<p>Copy and paste the above code, and save it as <code>oscillator.m</code>. Now, let us numerically observe how the harmonic oscillator behaves under three different types of $g(t)$.</p>
+
+<h2>1. Unforced oscillations</h2>
+<p>Unforced oscillations mean $g(t) = 0$. Let us assume that $\omega_0 = 2\pi$, $\beta = 0$, and the following initial condition:</p>
+<div class="eq">$$\mathbf{x}(0) = \begin{bmatrix} x(0)\\ \dot{x}(0)\end{bmatrix} = \begin{bmatrix} 1\\ 0\end{bmatrix}. \tag{6}$$</div>
+<p>Copy and paste the following code, and save it as, for example, <code>SHO_unforced.m</code>.</p>
+<pre><code>omega_0 = 2*pi;
+beta = 0.0;
+t_max = 10; % the simulation runs for 0 &lt;= t &lt;= t_max
+x1_0 = 1; % initial condition: x(0)=0
+x2_0 = 0; % initial contition: x'(0)=0
+[T,X] = ode45(@(t,x)oscillator(t, x, omega_0, beta, 0), [0 t_max], [x1_0 x2_0]);
+plot(T, X(:,1))
+xlabel('time')
+ylabel('x(t)')</code></pre>
+<p>Place <code>oscillator.m</code> and <code>SHO_unforced.m</code> into a folder, and run <code>SHO_unforced.m</code>.</p>
+<p>Is the obtained $x(t)$ consistent with the initial condition? What is the frequency of the oscillation?</p>
+<p>Repeat the simulation with different values of $\beta$, and see how $x(t)$ is influenced by $\beta$.</p>
+
+<h2>2. Forced oscillations: step driving force</h2>
+<p>In this case, $g(t) = u(t)$, where $u(t)$ is the step function:</p>
+<div class="eq">$$g(t) = u(t) \equiv \begin{cases} 0, & \text{when } t &lt; 0\\ 1, & \text{when } t \ge 0.\end{cases} \tag{7}$$</div>
+<p>Copy and paste the following code, and save it as, for example, <code>SHO_forced_step.m</code>.</p>
+<pre><code>omega_0=2*pi;
+beta=0.5;
+t_max = 20; % the simulation runs for 0 &lt;= t &lt;= t_max
+x1_0 = 0; % initial condition: x(0) = 0.
+x2_0 = 0.0; % initial condition: x'(0) = 0.
+[T,X] = ode45(@(t,x)oscillator(t,x, omega_0,beta, 1), [0 t_max], [x1_0 x2_0]);
+plot(T, X(:,1)),
+xlabel('time')
+ylabel('x(t)')</code></pre>
+<p>Run <code>SHO_forced_step.m</code>. What is the steady-state value of $x(t)$? Is it equal to the steady-state value that can be calculated from Eq. (2)? What is the frequency of the initial oscillations (the transient response for this case) observed in early time? How does $\beta$ affect the time taken for $x(t)$ to reach the steady state value?</p>
+
+<h2>3. Forced oscillations: sinusoidal driving force</h2>
+<p>In this case, $g(t) = \cos\omega t\, u(t)$. Copy and paste the following code, and save it as, for example, <code>SHO_forced_sinusoidal.m</code>.</p>
+<pre><code>omega_0=2*pi;
+beta=0.1;
+omega =1; % frequency of g(t)
+t_max = 2*pi/omega*15; % the simulation runs for 0 &lt;= t &lt;= t_max
+x1_0 = 0; % initial condition x(0) = 0.
+x2_0 = 0.0; % initial condition x'(0) = 0.
+[T, X] = ode45(@(t,x)oscillator(t, x, omega_0, beta, cos(omega*t)), [0 t_max], [x1_0 x2_0]);
+h1 = plot(T, X(:,1), 'linewidth', 2),
+hold on;
+plot(T, cos(omega*T)*max(X(:,1)), 'r', 'linewidth', 2)
+grid on;
+h2 = legend('x(t)', 'g(t)')
+h2.FontSize = 15;
+xlabel('time', 'fontsize', 15)
+ax = ancestor(h1, 'axes')
+ax.XAxis.FontSize = 15;
+ax.YAxis.FontSize = 15;</code></pre>
+<p>Run <code>SHO_forced_sinusoidal.m</code> for different values of $\omega$ and $\beta$. Interestingly, and importantly, you will see that the steady-state $x(t)$ is also sinusoidal with an angular frequency $\omega$, which is equal to the angular frequency of $g(t)$. For example, $x(t)$ for $\omega_0 = 2\pi$, $\beta = 0.1$ and $\omega = 1$ is shown below, along with $g(t)$.</p>
+<figure><img src="assets/notes/sho-sinusoidal-response.webp" alt="Simulated x(t) and g(t) for ω0 = 2π, β = 0.1 and ω = 1: an irregular transient response that settles into a sinusoidal steady-state response at the driving frequency" width="1568" height="836" loading="lazy"></figure>
+<p>For different values of $\beta$, plot the amplitude and the phase of the steady-state $x(t)$ versus $\omega$. That is, when the steady-state $x(t)$ is written as</p>
+<div class="eq">$$x_{\text{ss}} = A\cos(\omega t - \delta), \tag{8}$$</div>
+<p>plot $A$ and $\delta$ versus $\omega$.</p>
+{% endblock %}

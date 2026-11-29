@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary condition for tangential component of E (electrostatics case) | 서울대학교 유기전자•나노광학 연구실</title>
+<meta name="description" content="Lecture note by Prof. Changsoon Kim: Boundary condition for tangential component of E (electrostatics case)">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' }, chtml: { scale: 1.02 } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-title" href="index.html">Organic Electronics and Nanophotonics Laboratory</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul class="wrap">
+      <li><a href="index.html">Welcome</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="journals.html">Publications</a></li>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="notes.html" aria-current="page">Lecture Notes</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap ">
+<p class="crumb"><a href="notes.html">← Lecture Notes</a></p>
+<div class="note-body">
+<h1>Boundary condition for tangential component of E <span class="muted" style="font-weight: 500">(electrostatics case)</span></h1>
+<p>Here, we derive the boundary condition for the tangential component of $\mathbf{E}$ in a more formal way than in Griffiths, which will be particularly useful in deriving similar conditions for the magnetostatics (Ch. 5.4.2) and electrodynamics cases (Ch. 7.3.6).</p>
+<p>Consider a figure below showing a region around a boundary with surface charge density $\sigma(\mathbf{r})$.</p>
+<figure><img src="assets/notes/boundary-pillbox.webp" alt="A thin box straddling a charged boundary with surface charge density σ, unit normal n̂_ba, and fields E_above and E_below" width="1000" height="493" loading="lazy"></figure>
+<p>For a box whose top and bottom surfaces are above and below the boundary and whose area and height approach zero, we apply the following identity (Problem 1.61b in Griffiths) with $\mathbf{v} = \mathbf{E}$:</p>
+<div class="eq">$$\int_{\mathcal{V}}\nabla\times\mathbf{v}\,d\tau = \oint_{\mathcal{S}}\hat{\mathbf{n}}\times\mathbf{v}\,da$$</div>
+<p>For the left hand side,</p>
+<div class="eq">$$\int_{\mathcal{V}}\nabla\times\mathbf{E}\,d\tau = 0 \qquad (\because\ \nabla\times\mathbf{E} = 0).$$</div>
+<p>For the right hand side,</p>
+<div class="eq">$$\oint_{\mathcal{S}}\hat{\mathbf{n}}\times\mathbf{E}\,da = \left(\hat{\mathbf{n}}_{\text{ba}}\times\mathbf{E}_{\text{above}} - \hat{\mathbf{n}}_{\text{ba}}\times\mathbf{E}_{\text{below}}\right)A.$$</div>
+<p>Equating the left and right sides,</p>
+<div class="eq">$$\hat{\mathbf{n}}_{\text{ba}}\times\left(\mathbf{E}_{\text{above}} - \mathbf{E}_{\text{below}}\right) = 0. \tag{1}$$</div>
+<p>Applying ${\color{blue}\hat{\mathbf{n}}_{\text{ba}}\times}$ to Eq. (1) from the left and using the BAC-CAB rule,</p>
+<div class="eq">$$\begin{aligned}\hat{\mathbf{n}}_{\text{ba}}\times\left\{\hat{\mathbf{n}}_{\text{ba}}\times\left(\mathbf{E}_{\text{above}}-\mathbf{E}_{\text{below}}\right)\right\} &= \hat{\mathbf{n}}_{\text{ba}}\left\{\hat{\mathbf{n}}_{\text{ba}}\cdot\left(\mathbf{E}_{\text{above}}-\mathbf{E}_{\text{below}}\right)\right\}\\ &\quad - \left(\mathbf{E}_{\text{above}}-\mathbf{E}_{\text{below}}\right)\hat{\mathbf{n}}_{\text{ba}}\cdot\hat{\mathbf{n}}_{\text{ba}} = 0.\end{aligned}$$</div>
+<div class="eq">$$\Rightarrow\quad \left(\mathbf{E}_{\text{above}}-\mathbf{E}_{\text{below}}\right) - \left(\mathbf{E}_{\text{above}}-\mathbf{E}_{\text{below}}\right)^{\perp} = {\color{blue}\mathbf{E}^{\parallel}_{\text{above}} - \mathbf{E}^{\parallel}_{\text{below}} = 0.}$$</div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="https://convergence.snu.ac.kr/" class="footer-logo"><img src="assets/img/snu-convergence-logo.webp" alt="Seoul National University, Graduate School of Convergence Science and Technology" width="236" height="57"></a>
+    <div class="footer-social">
+      <a href="https://twitter.com/oenl_snu" aria-label="OEN Lab on X">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/oen.lab.snu/" aria-label="OEN Lab on Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+  <p class="wrap footer-copy">© Organic Electronics and Nanophotonics Laboratory, Seoul National University</p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+<!-- Visitor statistics: paste the GoatCounter (or other) snippet here once an account is set up. -->
+</body>
+</html>

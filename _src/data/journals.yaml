@@ -1,0 +1,336 @@
+# OEN Lab journal publications (newest first).
+# To add a paper: copy one block to the top and edit it.
+# fig: image in assets/pub/ (pub-NN.webp) or video in assets/video/ (pub-NN.mp4). Leave out if none.
+# group: "main" (default) or "prior" (Selected publications prior to 2012)
+
+- title: Moisture-dependent leakage current behavior of photo-imageable dielectric (PID)-based redistribution layers (RDLs)
+  authors: Yoon-Gu Lee, Hongik Kim, Sungwon Yoon, Ho-Young Son, Changsoon Kim, Young-Chang Joo, In-Suk Choi
+  venue: IEEE Transactions on Materials for Electron Devices 3, 108
+  year: 2026
+  url: https://doi.org/10.1109/TMAT.2026.3737727
+  fig: pub-01.webp
+
+- title: Circular-polarization-sensitive organic photodetectors with a chiral nanopatterned electrode inverse-designed by genetic algorithm
+  authors: Kyung Ryoul Park, Jewoong Lee, In-Suk Choi, Changsoon Kim
+  venue: Advanced Functional Materials 36, e22405
+  year: 2026
+  url: https://doi.org/10.1002/adfm.202522405
+  fig: pub-02.webp
+
+- title: UV curable resin as a rapid and superior sealant for STORM
+  authors: Youngseop Lee, Minchol Lee, Yoonhee Park, Changsoon Kim, Jeongmin Kim
+  venue: Biomedical Optics Express 16, 3884
+  year: 2025
+  url: https://opg.optica.org/boe/fulltext.cfm?uri=boe-16-10-3884
+  fig: pub-03.webp
+
+- title: "Silicon etching using copper–metal-assisted chemical etching: unveiling the role of Cu<sub>2</sub>O in microscale structure fabrication"
+  authors: Eunsol Lee, Sangseung Park, Gyeong-Su Park, Minisha Mehta, Lawrence Yoon Suk Lee, Changsoon Kim, In-Suk Choi
+  venue: ACS Applied Materials and Interfaces 17, 2566
+  year: 2025
+  url: https://doi.org/10.1021/acsami.4c17500
+  fig: pub-04.webp
+
+- title: Photo-induced charge carrier dynamics in a semiconductor-based ion trap investigated via motion-sensitive qubit transitions
+  authors: Woojun Lee, Daun Chung, Honggi Jeon, Beomgeun Cho, KwangYeul Choi, SeungWoo Yoo, Changhyun Jung, Junho Jeong, Changsoon Kim, Dong-Il "Dan" Cho, Taehyun Kim
+  venue: Physical Review A 109, 043106
+  year: 2024
+  url: https://doi.org/10.1103/PhysRevA.109.043106
+  fig: pub-05.webp
+
+- title: "Chiral display of pyrenes on a peptoid backbone: conformational homogeneity of peptoid controls excimer chirality"
+  authors: Jinyoung Oh, Yongmoon Lee, Gahee Noh, Dongcheol Park, Hohjai Lee, Junseong Lee, Changsoon Kim, Jiwon Seo
+  venue: Small Structures 5, 2300396
+  year: 2024
+  url: https://doi.org/10.1002/sstr.202300396
+  fig: pub-06.webp
+
+- title: "Transfer-printing phosphorescent OLEDs: progress towards microdisplay applications"
+  authors: Sukgyun Cha, Changsoon Kim
+  venue: Organic Electronics 122, 106891
+  year: 2023
+  url: https://doi.org/10.1016/j.orgel.2023.106891
+  fig: pub-07.webp
+
+- title: "Rigorous optical modeling of circularly polarized light-emitting devices: interaction of emitters with device geometries"
+  authors: Yongmoon Lee, Hyungchae Kim, Changsoon Kim
+  venue: ACS Photonics 10, 3283
+  year: 2023
+  url: https://doi.org/10.1021/acsphotonics.3c00712
+  fig: pub-08.webp
+
+- title: Fluidic self-assembly for MicroLED displays by controlled viscosity
+  authors: Daewon Lee, Seongkyu Cho, Cheolheon Park, Kyung Ryoul Park, Jongcheon Lee, Jaewook Nam, Kwangguk Ahn, Changseo Park, Kiseong Jeon, Hwankuk Yuh, Wonseok Choi, Chung Hyun Lim, Taein Kwon, Young Hwan Min, Minho Joo, Yoon-Ho Choi, Jeong Soo Lee, Changsoon Kim, and Sunghoon Kwon
+  venue: Nature 619, 755
+  year: 2023
+  url: https://doi.org/10.1038/s41586-023-06167-5
+  fig: pub-09.webp
+
+- title: Chiroptical performances in self-assembled hierarchical nanosegregated chiral intermediate phases composed of two different achiral bent-core molecules
+  authors: Jae-Jin Lee, Sangsub Kim, Hiroya Nishkawa, Yoichi Takanishi, Hiroshi Iwayama, Changsoon Kim, Suk-Won Choi, Fumito Araoka
+  venue: International Journal of Molecular Sciences 23, 14629
+  year: 2022
+  url: https://doi.org/10.3390/ijms232314629
+  fig: pub-10.webp
+
+- title: Calculation of lateral optical energy flow in bound modes in organic light-emitting diodes
+  authors: Jaegang Jo, Changsoon Kim
+  venue: Organic Electronics 111, 106647
+  year: 2022
+  url: https://doi.org/10.1016/j.orgel.2022.106647
+  fig: pub-11.mp4
+
+- title: Indium and tin doping of zinc oxide film by cation exchange and its application to low-temperature thin-film transistors
+  authors: Sunghoon Han, Changik Im, Youn Sang Kim, Changsoon Kim
+  venue: Advanced Materials Interfaces 9, 2200190
+  year: 2022
+  url: https://doi.org/10.1002/admi.202200190
+  fig: pub-12.webp
+
+- title: Large-scale, lightweight, and robust nanocomposites based on ruthenium-decorated carbon nanosheets for deformable electrochemical capacitors
+  authors: Jong Han Jun, Yu-Ki Lee, Juhee Kim, Hyeonjun Song, Youngjin Jeong, Changsoon Kim, Ji-Hoon Lee, In-Suk Choi
+  venue: ACS Applied Materials &amp; Interfaces 14, 12193
+  year: 2022
+  url: https://doi.org/10.1021/acsami.1c23455
+  fig: pub-13.webp
+
+- title: Micro-concentrator photovoltaics using fluidic self-assembly technology
+  authors: Seongkyu Cho, Wonseok Choi, Sunghoon Han, Jonhoi Kim, Amos C Lee, Su Deok Kim, Seo Woo Song, Changsoon Kim, Daewoon Lee, Sunghoon Kwon
+  venue: Advanced Materials Technologies 6, 2100312
+  year: 2021
+  fig: pub-14.webp
+
+- title: Bandwidth enhancement of graphene–organic hybrid photoconductors by accelerating electron transfer processes at graphene interface
+  authors: Yongmoon Lee, Sukgyun Cha, Changsoon Kim
+  venue: Advanced Materials Interfaces 8, 2100478
+  year: 2021
+  url: https://doi.org/10.1002/admi.202100478
+  fig: pub-15.webp
+
+- title: Chiral polymer hosts for circularly polarized electroluminescence devices
+  authors: Jayeon Hong, Sangsub Kim, Gyurim Park, Yongmoon Lee, Hyungchae Kim, Sungjin Kim, Tae-Woo Lee, Changsoon Kim, Youngmin You
+  venue: Chemical Science 12, 8668
+  year: 2021
+  url: https://doi.org/10.1039/D1SC02095A
+  fig: pub-16.webp
+
+- title: "Twist to boost: circumventing quantum yield and dissymmetry factor trade-off in circularly polarized luminescence"
+  authors: Sumin Lee, Yongmoon Lee, Kyungmin Kim, Seunga Heo, Dong Yeun Jeong, Sangsub Kim, Jaeheung Cho, Changsoon Kim, Youngmin You
+  venue: Inorganic Chemistry 60, 7738
+  year: 2021
+  url: https://doi.org/10.1021/acs.inorgchem.1c00070
+  fig: pub-17.webp
+
+- title: Europium-DTPA loaded radioluminescence liposome nanoplatform for effective radioisotope-mediated photodynamic therapy
+  authors: Wooseung Lee, Miyeon Jeon, Jinyeong Choi, Chiwoo Oh, Gaeun Kim, Seongmoon Jung, Changsoon Kim, Sung-Joon Ye, and Hyung-Jun Im
+  venue: ACS Nano 14, 13004
+  year: 2020
+  url: https://doi.org/10.1021/acsnano.0c04324
+  fig: pub-18.webp
+
+- title: "Computational wrapping: a universal method to wrap 3D-curved surfaces with nonstretchable materials for conformal devices"
+  authors: Yu-Ki Lee, Zhonghua Xi, Young-Joo Lee, Yun-Hyeong Kim, Yue Hao, Hongjin Choi, Myoung-Gyu Lee, Young-Chang Joo, Changsoon Kim, Jyh-Ming Lien, and In-Suk Choi
+  venue: Science Advances 6, eaax6212
+  year: 2020
+  url: https://advances.sciencemag.org/content/6/15/eaax6212
+  fig: pub-19.mp4
+
+- title: Transparent and flexible electrode composed of a graphene multilayer interlayer-doped by MoO<sub>3</sub>
+  authors: Eunho Cho, Sukgyun Cha, Youngkwun Kim, and Changsoon Kim
+  venue: Organic Electronics 77, 105437
+  year: 2020
+  url: https://doi.org/10.1016/j.orgel.2019.105437
+
+- title: High-performance circular-polarization-sensitive organic photodetectors based on a chiral plasmonic nanocavity
+  authors: Hyungchae Kim, Kyung Ryoul Park, and Changsoon Kim
+  venue: Optics Express 28(2), 1805
+  year: 2020
+  url: https://doi.org/10.1364/OE.383206
+  fig: pub-20.mp4
+
+- title: Selective crack suppression during deformation in metal films on polymer substrates using electron beam irradiation
+  authors: So-Yeon Lee, Kyung Roul Park, Sung-gyu Kang, Ji-Hoon Lee, Eun-chae Jeon, Cheol-Hwee Shim, Jae Pyong Ahn, Dong-Ik Kim, Heung Nam Han, Young-Chang Joo, Changsoon Kim, and In-Suk Choi
+  venue: Nature Communications 10, 4454
+  year: 2019
+  url: https://www.nature.com/articles/s41467-019-12451-8
+  fig: pub-21.mp4
+
+- title: Controlled enhancement in hole injection at gold nanoparticle-on-organic electrical contacts fabricated by spark-discharge aerosol technique
+  authors: Jongcheon Lee, Hyungchae Kim, Kyuhee Han, Yongmoon Lee, Mansoo Choi, and Changsoon Kim
+  venue: ACS Applied Materials &amp; Interfaces 11, 6276
+  year: 2019
+  url: https://pubs.acs.org/doi/10.1021/acsami.8b16303
+  fig: pub-22.webp
+
+- title: Amplified circularly polarized phosphorescence from co-assemblies of platinum(II) complexes
+  authors: Gyurim Park, Hyungchae Kim, Hoichang Yang, Kyung Ryoul Park, Inho Song, Joon Hak Oh, Changsoon Kim, and Youngmin You
+  venue: Chemical Science 10, 1294
+  year: 2019
+  url: https://pubs.rsc.org/en/Content/ArticleLanding/2019/SC/C8SC04509G
+  fig: pub-23.mp4
+  fig2: pub-24.webp
+
+- title: Poly(dimethylsiloxane) stamp coated with a low-surface-energy, diffusion-blocking, covalently bonded perfluoropolyether layer and its application to the fabrication of organic electronic devices by layer transfer
+  authors: Sukgyun Cha and Changsoon Kim
+  venue: ACS Applied Materials &amp; Interfaces 10, 24003
+  year: 2018
+  url: https://pubs.acs.org/doi/10.1021/acsami.8b03811
+  fig: pub-25.webp
+
+- title: Eliminating the solvent-blocking requirement of interconnection layers in polymer tandem solar cells by thin-film transfer technique
+  authors: Yoonseok Ka, Hyungchae Kim, Sunghoon Han, and Changsoon Kim
+  venue: Nanoscale 10, 12588
+  year: 2018
+  url: http://dx.doi.org/10.1039/C8NR00292D
+  fig: pub-26.webp
+
+- title: Multifunctional bilayer template for near-infrared-sensitive organic solar cells
+  authors: Hyungchae Kim, Han Gyeol Park, Min-Jae Maeng, Yu Ri Kang, Kyung Ryoul Park, Junho Choi, Yongsup Park, Young Dong Kim, and Changsoon Kim
+  venue: ACS Applied Materials &amp; Interfaces 10, 16681
+  year: 2018
+  url: https://pubs.acs.org/doi/10.1021/acsami.8b03468
+  fig: pub-27.webp
+
+- title: Carbon-nanosheet based large-area electrochemical capacitor that is flexible, foldable, twistable, and stretchable
+  authors: Jong Han Jun, Hyeonjun Song, Changsoon Kim, In-Suk Choi, Youngjin Jeong, and Ji-Hoon Lee
+  venue: Small 14, 1702145
+  year: 2018
+  url: https://onlinelibrary.wiley.com/doi/abs/10.1002/smll.201702145
+  fig: pub-28.webp
+
+- title: Efficient planar-heterojunction perovskite solar cells fabricated by high-throughput sheath-gas-assisted electrospray
+  authors: Sunghoon Han, Hyungchae Kim, Seojun Lee, and Changsoon Kim
+  venue: ACS Applied Materials &amp; Interfaces 10, 7281
+  year: 2018
+  url: https://pubs.acs.org/doi/abs/10.1021/acsami.7b18643
+  fig: pub-29.webp
+
+- title: Hybrid organic tandem solar cell comprising small-molecule bottom and polymer:fullerene top subcells fabricated by thin-film transfer
+  authors: Yoonseok Ka, Hyejin Hwang and Changsoon Kim
+  venue: Scientific Reports 7, 1942
+  year: 2017
+  fig: pub-30.webp
+
+- title: Scattering of surface plasmon polaritons at a planar interface by an embedded dielectric nanocube
+  authors: Seojun Lee, Hyungchae Kim, Jongcheon Lee and Changsoon Kim
+  venue: Optics Express 25(8), 9105-9115
+  year: 2017
+  url: https://www.osapublishing.org/oe/abstract.cfm?uri=oe-25-8-9105
+  fig: pub-31.webp
+
+- title: A dual-scale metal nanowire network transparent conductor for highly efficient and flexible organic light emitting diodes
+  authors: Jinhwan Lee, Kunsik An, Phillip Won, Yoonseok Ka, Hyejin Hwang, Hyunjin Moon, Yongwon Kwon, Sukjoon Hong, Changsoon Kim, Changhee Lee, and Seung Hwan Ko
+  venue: Nanoscale 9, 1978-1985
+  year: 2017
+  url: http://pubs.rsc.org/en/content/articlelanding/2017/nr/c6nr09902e
+  fig: pub-32.webp
+
+- title: Low-temperature, dry transfer-printing of a patterned graphene monolayer
+  authors: Sugkyun Cha, Minjeong Cha, Seojun Lee, Jin Hyung Kang, and Changsoon Kim
+  venue: Scientific Reports 5, 17877
+  year: 2015
+  url: http://www.nature.com/articles/srep17877
+  fig: pub-33.webp
+
+- title: Multifunctional responsive fibers produced by dual liquid crystal core electrospinning
+  authors: YooMee Kye, Changsoon Kim, and Jan Lagerwall
+  venue: Journal of Materials Chemistry C 3, 8979
+  year: 2015
+  url: http://pubs.rsc.org/en/content/articlelanding/2015/tc/c5tc01707f
+  fig: pub-34.webp
+
+- title: Triple-junction hybrid tandem solar cells with amorphous silicon and polymer-fullerene blends
+  authors: Tahee Kim, Hyeok Kim, Jinjoo Park, Hyungchae Kim, Youngwoon Yoon, Sung-Min Kim, Chonghoon Shin, Heesuk Jung, Inho Kim, Doo Seok Jeong, Honggon Kim, Jin Young Kim, BongSoo Kim, Min Jae Ko, Hae Jung Son, Changsoon Kim, Junsin Yi, Seunghee Han, and Doh-Kwon Lee
+  venue: Scientific Reports 4, 7154
+  year: 2014
+  url: http://www.nature.com/articles/srep07154
+  fig: pub-35.webp
+
+- title: Design and numerical analysis of surface plasmon-enhanced fin Ge-Si light-emitting diode
+  authors: Intae Jeong, Jooseong Kwon, Changsoon Kim, and Young June Park
+  venue: Optics Express 22, 5927-5936
+  year: 2014
+  url: https://www.osapublishing.org/oe/abstract.cfm?uri=oe-22-5-5927
+  fig: pub-36.webp
+
+- title: Controlled positioning of metal nanoparticles in an organic light-emitting device for enhanced quantum efficiency
+  authors: Hyangki Sung, Jongcheon Lee, Kyuhee Han, Jong-Kwon Lee, Jooyoung Sung, Dongho Kim, Mansoo Choi, and Changsoon Kim
+  venue: Organic Electronics 15, 491-499
+  year: 2014
+  url: http://www.sciencedirect.com/science/article/pii/S1566119913005259
+  fig: pub-37.webp
+
+- title: Effects of annealing temperature of aqueous solution-processed ZnO electron-selective layers on inverted polymer solar cells
+  authors: Yoonseok Ka, Eungkyu Lee, Si Yun Park, Jaewon Seo, Dae-Gyeon Kwon, Hyun Hwi Lee, Yongsup Park, Youn Sang Kim, Changsoon Kim
+  venue: Organic Electronics 14, 100-104
+  year: 2013
+  url: http://dx.doi.org/10.1016/j.orgel.2012.10.013
+  fig: pub-38.webp
+
+- title: Investigation of the convergence behavior with fluctuation features in the Fourier modal analysis of a metallic grating
+  authors: Hwi Kim, Gwanwoo Park, and Changsoon Kim
+  venue: Journal of the Optical Society of Korea 16(3), 196-202
+  year: 2012
+  url: http://www.opticsinfobase.org/josk/abstract.cfm?URI=josk-16-3-196
+  fig: pub-39.webp
+
+- title: Analysis and optimization of surface plasmon-enhanced organic solar cells with a metallic crossed grating electrode
+  authors: Eungkyu Lee and Changsoon Kim
+  venue: Optics Express 20(S5), A740-A753
+  year: 2012
+  url: http://dx.doi.org/10.1364/OE.20.00A740
+  fig: pub-40.webp
+
+- title: Nanofabrication techniques and their applications to terahertz science and technology
+  authors: Changsoon Kim and Hwi Kim
+  venue: in Convergence of Terahertz Sciences in Biomedical Systems, Springer
+  year: 2012
+  url: http://www.springer.com/kr/book/9789400739642
+  fig: pub-41.webp
+
+- title: Polymer tandem photovoltaic cells with molecularly intimate interfaces achieved by a thin-film transfer technique
+  authors: Eungkyu Lee, Jamin Kim, and Changsoon Kim
+  venue: Solar Energy Materials &amp; Solar Cells 105, 1-5
+  year: 2012
+  url: http://dx.doi.org/10.1016/j.solmat.2012.05.025
+  fig: pub-42.webp
+
+- title: Integrated optical approach to trapped ion quantum computation
+  authors: Jungsang Kim and Changsoon Kim
+  venue: Quantum Information &amp; Computation 9(3&amp;4), 0181-0202
+  year: 2009
+  url: http://www.rintonpress.com/xxqic9/qic-9-34/0181-0202.pdf
+  fig: pub-43.webp
+  group: prior
+
+- title: Organic photovoltaic cell in lateral-tandem configuration employing continuously-tuned microcavity sub-cells
+  authors: Changsoon Kim and Jungsang Kim
+  venue: Optics Express 16(24), 19987-19994
+  year: 2008
+  url: http://dx.doi.org/10.1364/OE.16.019987
+  fig: pub-44.webp
+  group: prior
+
+- title: Design and characterization of MEMS micromirrors for ion-trap quantum computation
+  authors: Changsoon Kim, Caleb Knoernschild, Bin Liu, and Jungsang Kim
+  venue: IEEE Journal of Selected Topics in Quantum Electronics 13(2), 322-329
+  year: 2007
+  url: https://ieeexplore.ieee.org/abstract/document/4159981
+  fig: pub-45.webp
+  group: prior
+
+- title: Fabrication of organic light-emitting devices by low-pressure cold welding
+  authors: Changsoon Kim and Stephen R. Forrest
+  venue: Advanced Materials 15(6), 541-545
+  year: 2003
+  url: https://onlinelibrary.wiley.com/doi/abs/10.1002/adma.200390127
+  fig: pub-46.webp
+  group: prior
+
+- title: Micropatterning of organic electronic devices by cold-welding
+  authors: Changsoon Kim, Paul E. Burrows, and Stephen R. Forrest
+  venue: Science 288(5467), 831-833
+  year: 2000
+  url: https://science.sciencemag.org/content/288/5467/831.abstract
+  fig: pub-47.webp
+  group: prior

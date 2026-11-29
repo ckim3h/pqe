@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% macro pubitem(p) %}
+<li class="pub">
+  <div class="ptitle">{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
+  <div class="pauthors">{{ p.authors|bold_pi }}</div>
+  <div class="pvenue">{{ p.venue }} ({{ p.year }})</div>
+  {% if p.fig %}
+  <div class="pfig">
+    {% for f in [p.fig, p.fig2] if f %}
+      {% if f.endswith('.mp4') %}
+      <video src="assets/video/{{ f }}" poster="assets/video/{{ f[:-4] }}.webp" autoplay muted loop playsinline preload="none" aria-label="Animated figure"></video>
+      {% else %}
+      <img src="assets/pub/{{ f }}" alt="Figure from the paper" loading="lazy">
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</li>
+{% endmacro %}
+{% block content %}
+<h1>Publications</h1>
+<nav class="subnav" aria-label="Publication type">
+  <a href="journals.html" aria-current="page">Journals</a>
+  <a href="conferences.html">Conferences</a>
+</nav>
+<ul class="pubs">
+{% for p in journals_main %}{{ pubitem(p) }}{% endfor %}
+</ul>
+
+<h2>Selected publications prior to 2012</h2>
+<ul class="pubs">
+{% for p in journals_prior %}{{ pubitem(p) }}{% endfor %}
+</ul>
+{% endblock %}
+{% block scripts %}
+<script>
+// Play figure animations only when they are on screen, to keep the page light.
+(function () {
+  var vids = document.querySelectorAll('.pfig video');
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.play().catch(function(){}); } else { e.target.pause(); } });
+  }, { rootMargin: '200px' });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
+{% endblock %}

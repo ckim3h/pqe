@@ -1,0 +1,23 @@
+{# title: Definition of divergence and curl #}
+{% extends "note_base.html" %}
+{% block note %}
+<h1>Definition of divergence</h1>
+<p>Rather than introducing the divergence of a vector field $\mathbf{w}$ as an inner product between $\mathbf{w}$ and the "vector" $\nabla$, here we define the divergence in a way that physically makes more sense.</p>
+<figure><img src="assets/notes/div-curl-volume.webp" alt="A small volume V enclosing point P" width="500" loading="lazy"></figure>
+<p>The divergence of $\mathbf{w}$ at point P is defined as</p>
+<div class="eq">$$\lim_{V\to 0}\frac{\oint_S \mathbf{w}\cdot d\mathbf{a}}{V}.$$</div>
+<p>And it turns out that this is equal to</p>
+<div class="eq">$$\begin{aligned}\nabla\cdot\mathbf{w} &= \left(\hat{\mathbf{x}}\frac{\partial}{\partial x}+\hat{\mathbf{y}}\frac{\partial}{\partial y}+\hat{\mathbf{z}}\frac{\partial}{\partial z}\right)\cdot\left(w_x\hat{\mathbf{x}}+w_y\hat{\mathbf{y}}+w_z\hat{\mathbf{z}}\right)\\ &= \frac{\partial w_x}{\partial x}+\frac{\partial w_y}{\partial y}+\frac{\partial w_z}{\partial z}.\end{aligned}$$</div>
+<p>The divergence of a vector is a measure of how much the vector spreads out from the point in question.</p>
+
+<h2>Definition of curl</h2>
+<p>To define the curl of a vector field $\mathbf{v}$ at point P, we consider a circle with area $a$ whose center is at P.</p>
+<figure><img src="assets/notes/div-curl-loop.webp" alt="A small loop with area a, boundary path 𝒫 and unit normal n̂, centered at point P" width="500" loading="lazy"></figure>
+<p>The $\hat{\mathbf{n}}$ component of the curl of $\mathbf{v}$ at point P is defined as</p>
+<div class="eq">$$\lim_{a\to 0}\frac{\oint_{\mathcal{P}} \mathbf{v}\cdot d\mathbf{l}}{a}.$$</div>
+<p>It turns out that this is equal to</p>
+<div class="eq">$$(\nabla\times\mathbf{v})\cdot\hat{\mathbf{n}}.$$</div>
+<p>Specifically,</p>
+<div class="eq">$$\begin{aligned}(\nabla\times\mathbf{v})_x &= \frac{\partial v_z}{\partial y}-\frac{\partial v_y}{\partial z},\\ (\nabla\times\mathbf{v})_y &= \frac{\partial v_x}{\partial z}-\frac{\partial v_z}{\partial x},\\ (\nabla\times\mathbf{v})_z &= \frac{\partial v_y}{\partial x}-\frac{\partial v_x}{\partial y}.\end{aligned}$$</div>
+<p>The curl of a vector is a measure of how much the vector curls around the point in question.</p>
+{% endblock %}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Definition of divergence and curl | 서울대학교 유기전자•나노광학 연구실</title>
+<meta name="description" content="Lecture note by Prof. Changsoon Kim: Definition of divergence and curl">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' }, chtml: { scale: 1.02 } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-title" href="index.html">Organic Electronics and Nanophotonics Laboratory</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul class="wrap">
+      <li><a href="index.html">Welcome</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="journals.html">Publications</a></li>
+      <li><a href="photos.html">Photos</a></li>
+      <li><a href="notes.html" aria-current="page">Lecture Notes</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap ">
+<p class="crumb"><a href="notes.html">← Lecture Notes</a></p>
+<div class="note-body">
+<h1>Definition of divergence</h1>
+<p>Rather than introducing the divergence of a vector field $\mathbf{w}$ as an inner product between $\mathbf{w}$ and the "vector" $\nabla$, here we define the divergence in a way that physically makes more sense.</p>
+<figure><img src="assets/notes/div-curl-volume.webp" alt="A small volume V enclosing point P" width="500" loading="lazy"></figure>
+<p>The divergence of $\mathbf{w}$ at point P is defined as</p>
+<div class="eq">$$\lim_{V\to 0}\frac{\oint_S \mathbf{w}\cdot d\mathbf{a}}{V}.$$</div>
+<p>And it turns out that this is equal to</p>
+<div class="eq">$$\begin{aligned}\nabla\cdot\mathbf{w} &= \left(\hat{\mathbf{x}}\frac{\partial}{\partial x}+\hat{\mathbf{y}}\frac{\partial}{\partial y}+\hat{\mathbf{z}}\frac{\partial}{\partial z}\right)\cdot\left(w_x\hat{\mathbf{x}}+w_y\hat{\mathbf{y}}+w_z\hat{\mathbf{z}}\right)\\ &= \frac{\partial w_x}{\partial x}+\frac{\partial w_y}{\partial y}+\frac{\partial w_z}{\partial z}.\end{aligned}$$</div>
+<p>The divergence of a vector is a measure of how much the vector spreads out from the point in question.</p>
+
+<h2>Definition of curl</h2>
+<p>To define the curl of a vector field $\mathbf{v}$ at point P, we consider a circle with area $a$ whose center is at P.</p>
+<figure><img src="assets/notes/div-curl-loop.webp" alt="A small loop with area a, boundary path 𝒫 and unit normal n̂, centered at point P" width="500" loading="lazy"></figure>
+<p>The $\hat{\mathbf{n}}$ component of the curl of $\mathbf{v}$ at point P is defined as</p>
+<div class="eq">$$\lim_{a\to 0}\frac{\oint_{\mathcal{P}} \mathbf{v}\cdot d\mathbf{l}}{a}.$$</div>
+<p>It turns out that this is equal to</p>
+<div class="eq">$$(\nabla\times\mathbf{v})\cdot\hat{\mathbf{n}}.$$</div>
+<p>Specifically,</p>
+<div class="eq">$$\begin{aligned}(\nabla\times\mathbf{v})_x &= \frac{\partial v_z}{\partial y}-\frac{\partial v_y}{\partial z},\\ (\nabla\times\mathbf{v})_y &= \frac{\partial v_x}{\partial z}-\frac{\partial v_z}{\partial x},\\ (\nabla\times\mathbf{v})_z &= \frac{\partial v_y}{\partial x}-\frac{\partial v_x}{\partial y}.\end{aligned}$$</div>
+<p>The curl of a vector is a measure of how much the vector curls around the point in question.</p>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="https://convergence.snu.ac.kr/" class="footer-logo"><img src="assets/img/snu-convergence-logo.webp" alt="Seoul National University, Graduate School of Convergence Science and Technology" width="236" height="57"></a>
+    <div class="footer-social">
+      <a href="https://twitter.com/oenl_snu" aria-label="OEN Lab on X">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/oen.lab.snu/" aria-label="OEN Lab on Instagram">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+  <p class="wrap footer-copy">© Organic Electronics and Nanophotonics Laboratory, Seoul National University</p>
+</footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+})();
+</script>
+<!-- Visitor statistics: paste the GoatCounter (or other) snippet here once an account is set up. -->
+</body>
+</html>
