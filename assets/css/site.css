@@ -34,7 +34,7 @@ main p.lead { font-size: 18.5px; max-width: 52rem; }
 .nav-toggle { display: none; position: absolute; right: 16px; top: 50%; transform: translateY(-40%); width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; align-items: center; justify-content: center; }
 .site-nav { background: var(--navy); }
 .site-nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; margin: 0 auto; padding-top: 0; padding-bottom: 0; }
-.site-nav a { display: block; padding: 13px 22px; color: #fff; font-weight: 600; font-size: 18px; }
+.site-nav a { display: block; padding: 12px 20px; color: #fff; font-weight: 600; font-size: 20px; }
 .site-nav a:hover { background: rgba(255,255,255,0.12); text-decoration: none; }
 .site-nav a[aria-current="page"] { background: rgba(255,255,255,0.2); }
 
@@ -76,6 +76,7 @@ main.wrap { padding-top: 32px; padding-bottom: 56px; min-height: 50vh; }
 .research-fig img, .research-fig .fig-overlay { max-width: 600px; width: 100%; }
 .fig-overlay { position: relative; display: inline-block; max-width: 100%; }
 .fig-overlay video { position: absolute; left: 1.7%; top: 7.3%; width: 18.9%; height: auto; }
+h2.topic { font-size: 21px; border-bottom: 0; padding-bottom: 0; margin: 56px 0 10px; }
 .reading { margin: 8px 0 32px; padding-left: 20px; }
 
 /* People */
@@ -146,7 +147,7 @@ main.wrap { padding-top: 32px; padding-bottom: 56px; min-height: 50vh; }
   .site-nav { display: none; }
   .site-nav.open { display: block; }
   .site-nav ul { flex-direction: column; padding: 6px 0; }
-  .site-nav a { padding: 12px 20px; }
+  .site-nav a { padding: 12px 20px; font-size: 17px; }
   h1 { font-size: 22px; }
   .students { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
   .student img { width: 120px; height: 152px; }
