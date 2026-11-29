@@ -65,6 +65,7 @@ main.wrap { padding-top: 32px; padding-bottom: 56px; min-height: 50vh; }
 
 .recruit { margin-top: 40px; padding: 26px 28px; border: 1px solid var(--rule); border-radius: 14px; background: var(--soft); }
 .recruit h2 { margin-top: 0; border: 0; padding: 0; }
+.recruit .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 22px; }
 .recruit ul { margin: 10px 0 0; padding-left: 20px; }
 .recruit li { margin-bottom: 10px; }
 .recruit li span { display: block; color: var(--muted); font-size: 15.5px; }
