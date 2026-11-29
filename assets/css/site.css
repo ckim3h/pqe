@@ -107,7 +107,7 @@ main.wrap { padding-top: 32px; padding-bottom: 56px; min-height: 50vh; }
 .pub .ptitle { font-weight: 700; font-size: 17px; line-height: 1.5; }
 .pub .pauthors { font-size: 15.5px; color: var(--muted); margin-top: 4px; }
 .pub .pvenue { font-size: 15.5px; margin-top: 2px; font-style: italic; }
-.pub .pfig { margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.pub .pfig { margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: center; }
 .pub .pfig img, .pub .pfig video { max-height: 320px; width: auto; max-width: 100%; border-radius: 6px; }
 .conf .ptitle { font-weight: 600; }
 
