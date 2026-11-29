@@ -4,7 +4,7 @@ Usage:  python3 _src/build.py
 Reads _src/templates, _src/pages, _src/notes and _src/data, and writes the
 finished .html files to the repository root (which GitHub Pages serves).
 """
-import os, re, yaml, hashlib
+import os, re, yaml, hashlib, json
 from jinja2 import Environment, FileSystemLoader
 
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -65,7 +65,12 @@ journals = load("journals.yaml")
 # Version tag for site.css so browsers and caches fetch the new file after every change
 with open(os.path.join(OUT, "assets", "css", "site.css"), "rb") as f:
     CSS_VER = hashlib.md5(f.read()).hexdigest()[:8]
+# Per-figure heights for the Publications page (px). Edited with journals.html?size, see README.
+_fs = os.path.join(OUT, "assets", "data", "fig-sizes.json")
+FIG_SIZES = json.load(open(_fs, encoding="utf-8")) if os.path.exists(_fs) else {}
+
 ctx = dict(
+    fig_sizes=FIG_SIZES,
     nav=NAV, root="", css_ver=CSS_VER, slides=SLIDES, people=load("people.yaml"), conferences=load("conferences.yaml"),
     journals_main=[p for p in journals if p.get("group", "main") == "main"],
     journals_prior=[p for p in journals if p.get("group") == "prior"],

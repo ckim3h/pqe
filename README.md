@@ -26,3 +26,10 @@ python3 _src/build.py
 
 GitHub 저장소에 이 폴더 전체를 올리고 Settings > Pages에서 main 브랜치 루트를 선택하면 됩니다.
 `oenl.snu.ac.kr` 주소를 연결하려면 저장소에 `CNAME` 파일(내용: `oenl.snu.ac.kr`)을 추가하고, 학교에 해당 주소의 연결 대상을 `<계정>.github.io`로 바꿔 달라고 신청합니다.
+
+## Publications 그림 크기
+
+- `journals.html?size`로 열면 그림마다 크기 슬라이더가 나타납니다. 화면에서만 바뀌고 저장되지는 않습니다.
+- 맞춘 뒤 아래쪽의 "fig-sizes.json 내용 복사" 버튼을 누르면 전체 설정이 복사됩니다.
+- GitHub에서 `assets/data/fig-sizes.json`을 열어 연필 아이콘으로 내용을 통째로 바꾸고 Commit 하면, 1~2분 뒤 모든 방문자에게 반영됩니다. 빌드는 필요 없습니다.
+- 값은 그림의 최대 높이(px)입니다. 목록에 없는 그림은 기본값 320px입니다.
