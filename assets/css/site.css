@@ -23,7 +23,6 @@ h3 { font-size: 18px; margin: 28px 0 8px; }
 p { margin: 0 0 16px; }
 main p, .recruit li { max-width: 46rem; }  /* keep lines around 85 characters */
 main p.lead { font-size: 18.5px; max-width: 52rem; }
-main p[lang="ko"] { text-align: justify; }  /* Korean paragraphs: even right edge */
 main p.lead[lang="ko"] { max-width: 46rem; }  /* same right edge as the paragraphs below */
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
 .muted { color: var(--muted); }
