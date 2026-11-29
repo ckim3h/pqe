@@ -10,7 +10,7 @@
 {% for p in conferences %}
 <li class="pub conf">
   <div class="ptitle">{{ p.title }}</div>
-  <div class="pauthors">{{ p.authors|bold_pi }}</div>
+  <div class="pauthors">{{ p.authors }}</div>
   <div class="pvenue">{{ p.venue }}, {{ p.year }}</div>
 </li>
 {% endfor %}

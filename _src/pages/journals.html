@@ -2,7 +2,7 @@
 {% macro pubitem(p) %}
 <li class="pub">
   <div class="ptitle">{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</div>
-  <div class="pauthors">{{ p.authors|bold_pi }}</div>
+  <div class="pauthors">{{ p.authors }}</div>
   <div class="pvenue">{{ p.venue }} ({{ p.year }})</div>
   {% if p.fig %}
   <div class="pfig">
