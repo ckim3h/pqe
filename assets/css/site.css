@@ -43,8 +43,8 @@ main.wrap { padding-top: 32px; padding-bottom: 56px; min-height: 50vh; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--navy); padding: 22px 0 28px; }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.footer-logo img { width: 236px; height: auto; }
+.footer-inner { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.footer-emblem { width: 64px; height: 64px; border-radius: 12px; display: block; }
 .footer-social { display: flex; gap: 10px; }
 .footer-social a { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); border: 1px solid var(--rule); border-radius: 10px; }
 .footer-social a:hover { color: var(--navy); border-color: var(--navy); }
