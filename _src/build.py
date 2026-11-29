@@ -18,7 +18,6 @@ NAV = [
     ("journals.html", "Publications", "pubs"),
     ("photos.html", "Photos", "photos"),
     ("notes.html", "Lecture Notes", "notes"),
-    ("contact.html", "Contact", "contact"),
 ]
 
 PAGES = {
@@ -36,7 +35,6 @@ PAGES = {
     "photos.html": ("photos", f"Photos & News | {KO}", "Photos and news of the OEN Lab, Seoul National University."),
     "notes.html": ("notes", f"Lecture Notes | {KO}",
                    "Lecture notes by Prof. Changsoon Kim: electromagnetism and introduction to nanoscience (전자기학, 나노과학기술입문)."),
-    "contact.html": ("contact", f"Contact | {KO}", "Contact and location of the OEN Lab: 서울대학교 관악캠퍼스 18동, 광교캠퍼스 D동."),
 }
 
 SLIDES = [
@@ -100,3 +98,8 @@ if os.path.isdir(notes_dir):
 write("publications.html", '<!doctype html><meta charset="utf-8"><title>Publications</title>'
       '<meta http-equiv="refresh" content="0; url=journals.html"><link rel="canonical" href="journals.html">'
       '<a href="journals.html">Publications</a>')
+
+# The Contact page was retired; old links go to People
+write("contact.html", '<!doctype html><meta charset="utf-8"><title>People</title>'
+      '<meta http-equiv="refresh" content="0; url=people.html"><link rel="canonical" href="people.html">'
+      '<a href="people.html">People</a>')
