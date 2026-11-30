@@ -23,11 +23,11 @@ NAV = [
 PAGES = {
     # file: (nav key, <title>, meta description)
     "index.html": ("home", f"Photonic and Quantum Engineering Group, SNU {KO}",
-                   "Photonic and Quantum Engineering Group (formerly the Organic Electronics and Nanophotonics Laboratory, OEN Lab) at Seoul National University, led by Prof. Changsoon Kim: integrated photonics for trapped-ion quantum computers, chiral optoelectronics by AI inverse design, OLEDs and perovskite LEDs. 김창순 교수 연구실."),
+                   "Photonic and Quantum Engineering Group at Seoul National University, led by Prof. Changsoon Kim: integrated photonics for trapped-ion quantum computers, chiral optoelectronics by AI inverse design, OLEDs and perovskite LEDs. 김창순 교수 연구실."),
     "research.html": ("research", f"Research | {KO}",
                       "Research at the Photonic and Quantum Engineering Group, SNU: AI-based inverse design, integrated optics for trapped-ion quantum computers (이온트랩 양자컴퓨터), chiral optoelectronics (카이랄 광전자소자), organic and perovskite LEDs and solar cells."),
     "people.html": ("people", f"김창순 Changsoon Kim | {KO}",
-                    "Prof. Changsoon Kim (김창순), students and alumni of the Photonic and Quantum Engineering Group (formerly OEN Lab), Seoul National University."),
+                    "Prof. Changsoon Kim (김창순), students and alumni of the Photonic and Quantum Engineering Group, Seoul National University."),
     "journals.html": ("pubs", f"Publications | {KO}",
                       "Journal publications of the Photonic and Quantum Engineering Group, Seoul National University: chiral photodetectors, circularly polarized OLEDs, ion-trap photonics, perovskite and organic optoelectronics."),
     "conferences.html": ("pubs", f"Conference presentations | {KO}",
