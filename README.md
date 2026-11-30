@@ -1,6 +1,6 @@
-# OEN Lab website
+# Photonic and Quantum Engineering Group website
 
-서울대학교 유기전자•나노광학 연구실 웹사이트 (oenl.snu.ac.kr). GitHub Pages로 바로 게시할 수 있는 정적 사이트입니다.
+서울대학교 광자·양자 공학 연구실 웹사이트 (구 유기전자·나노광학 연구실, OEN Lab). 주소: https://ckim3h.github.io/pqe/ (학교 도메인 pqe.snu.ac.kr 연결 예정). GitHub Pages로 바로 게시할 수 있는 정적 사이트입니다.
 
 ## 폴더 구성
 
@@ -25,7 +25,7 @@ python3 _src/build.py
 ## 게시
 
 GitHub 저장소에 이 폴더 전체를 올리고 Settings > Pages에서 main 브랜치 루트를 선택하면 됩니다.
-`oenl.snu.ac.kr` 주소를 연결하려면 저장소에 `CNAME` 파일(내용: `oenl.snu.ac.kr`)을 추가하고, 학교에 해당 주소의 연결 대상을 `<계정>.github.io`로 바꿔 달라고 신청합니다.
+`pqe.snu.ac.kr` 주소를 연결하려면 학교에서 DNS를 `CNAME ckim3h.github.io`로 설정한 뒤, 저장소 Settings > Pages의 Custom domain에 `pqe.snu.ac.kr`을 넣습니다. 옛 주소 `oenl.snu.ac.kr`과 `www.oenl.snu.ac.kr`은 별도의 작은 저장소에서 새 주소로 넘겨 줍니다.
 
 ## Publications 그림 크기
 

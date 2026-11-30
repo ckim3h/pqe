@@ -1,4 +1,4 @@
-"""Build the OEN Lab website.
+"""Build the lab website (Photonic and Quantum Engineering Group, formerly OEN Lab).
 
 Usage:  python3 _src/build.py
 Reads _src/templates, _src/pages, _src/notes and _src/data, and writes the
@@ -9,7 +9,7 @@ from jinja2 import Environment, FileSystemLoader
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
-KO = "서울대학교 유기전자•나노광학 연구실"
+KO = "서울대학교 광자·양자 공학 연구실"
 
 NAV = [
     ("index.html", "Welcome", "home"),
@@ -22,17 +22,17 @@ NAV = [
 
 PAGES = {
     # file: (nav key, <title>, meta description)
-    "index.html": ("home", f"Organic Electronics and Nanophotonics Laboratory, SNU {KO}",
-                   "OEN Lab at Seoul National University, led by Prof. Changsoon Kim: integrated photonics for trapped-ion quantum computers, chiral optoelectronics by AI inverse design, OLEDs and perovskite LEDs. 김창순 교수 연구실."),
+    "index.html": ("home", f"Photonic and Quantum Engineering Group, SNU {KO}",
+                   "Photonic and Quantum Engineering Group (formerly the Organic Electronics and Nanophotonics Laboratory, OEN Lab) at Seoul National University, led by Prof. Changsoon Kim: integrated photonics for trapped-ion quantum computers, chiral optoelectronics by AI inverse design, OLEDs and perovskite LEDs. 김창순 교수 연구실."),
     "research.html": ("research", f"Research | {KO}",
-                      "Research at OEN Lab, SNU: integrated optics for trapped-ion quantum computers (이온트랩 양자컴퓨터), chiral optoelectronics (카이랄 광전자소자), organic and perovskite LEDs and solar cells."),
+                      "Research at the Photonic and Quantum Engineering Group, SNU: AI-based inverse design, integrated optics for trapped-ion quantum computers (이온트랩 양자컴퓨터), chiral optoelectronics (카이랄 광전자소자), organic and perovskite LEDs and solar cells."),
     "people.html": ("people", f"김창순 Changsoon Kim | {KO}",
-                    "Prof. Changsoon Kim (김창순), students and alumni of the Organic Electronics and Nanophotonics Laboratory, Seoul National University."),
+                    "Prof. Changsoon Kim (김창순), students and alumni of the Photonic and Quantum Engineering Group (formerly OEN Lab), Seoul National University."),
     "journals.html": ("pubs", f"Publications | {KO}",
-                      "Journal publications of the OEN Lab, Seoul National University: chiral photodetectors, circularly polarized OLEDs, ion-trap photonics, perovskite and organic optoelectronics."),
+                      "Journal publications of the Photonic and Quantum Engineering Group, Seoul National University: chiral photodetectors, circularly polarized OLEDs, ion-trap photonics, perovskite and organic optoelectronics."),
     "conferences.html": ("pubs", f"Conference presentations | {KO}",
-                         "Recent conference presentations of the OEN Lab, Seoul National University."),
-    "photos.html": ("photos", f"Photos & News | {KO}", "Photos and news of the OEN Lab, Seoul National University."),
+                         "Recent conference presentations of the Photonic and Quantum Engineering Group, Seoul National University."),
+    "photos.html": ("photos", f"Photos & News | {KO}", "Photos and news of the Photonic and Quantum Engineering Group, Seoul National University."),
     "notes.html": ("notes", f"Lecture Notes | {KO}",
                    "Lecture notes by Prof. Changsoon Kim: electromagnetism and introduction to nanoscience (전자기학, 나노과학기술입문)."),
 }
@@ -40,8 +40,8 @@ PAGES = {
 SLIDES = [
     ("slide-1.webp", "Inverse design methods: evolutionary search and topology optimization"),
     ("slide-2.webp", "Duality between electric and magnetic dipoles"),
-    ("slide-3.webp", "Students running simulations in the OEN Lab"),
-    ("slide-4.webp", "Optical measurement setup in the OEN Lab"),
+    ("slide-3.webp", "Students running simulations in the lab"),
+    ("slide-4.webp", "Optical measurement setup in the lab"),
     ("slide-5.webp", "Electron micrograph of a nanostructure and a device in a measurement holder"),
     ("slide-6.webp", "Measuring a light-emitting device in the lab"),
     ("slide-7.webp", "Simulated field distributions for ideal and realistic chiral device geometries"),
