@@ -11,7 +11,7 @@
 <li class="pub conf">
   <div class="ptitle">{{ p.title }}</div>
   <div class="pauthors">{{ p.authors }}</div>
-  <div class="pvenue">{{ p.venue }}, {{ p.year }}</div>
+  <div class="pvenue">{{ p.venue }}, {{ p.year }}{% if p.invited %} (invited){% endif %}</div>
 </li>
 {% endfor %}
 </ul>
