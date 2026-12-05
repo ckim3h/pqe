@@ -41,7 +41,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
 <h1>Simple harmonic oscillators</h1>
 <h2 style="margin-top: 8px">The equation of motion</h2>
 <p>Newton's equation for a harmonic oscillator with mass $m$, damping coefficient $b$, spring constant $k$ under force $f(t)$ is</p>
-<figure><img data-fig="spring-mass.webp" data-fig-dim="w" src="assets/notes/spring-mass.webp" alt="A mass m attached to a wall by a spring with spring constant k" width="800" height="299" loading="lazy"></figure>
+<figure><img data-fig="spring-mass.webp" data-fig-dim="w" style="width: 240px" src="assets/notes/spring-mass.webp" alt="A mass m attached to a wall by a spring with spring constant k" width="800" height="299" loading="lazy"></figure>
 <div class="eq">$$\sum F = -kx - b\dot{x} + f(t) = m\ddot{x}. \tag{1}$$</div>
 <p>Dividing Eq. (1) by $m$ and rearranging,</p>
 <div class="eq">$$\ddot{x} + 2\beta\dot{x} + \omega_0^2 x = g(t), \tag{2}$$</div>
@@ -115,7 +115,7 @@ ax = ancestor(h1, 'axes')
 ax.XAxis.FontSize = 15;
 ax.YAxis.FontSize = 15;</code></pre>
 <p>Run <code>SHO_forced_sinusoidal.m</code> for different values of $\omega$ and $\beta$. Interestingly, and importantly, you will see that the steady-state $x(t)$ is also sinusoidal with an angular frequency $\omega$, which is equal to the angular frequency of $g(t)$. For example, $x(t)$ for $\omega_0 = 2\pi$, $\beta = 0.1$ and $\omega = 1$ is shown below, along with $g(t)$.</p>
-<figure><img data-fig="sho-sinusoidal-response.webp" data-fig-dim="w" src="assets/notes/sho-sinusoidal-response.webp" alt="Simulated x(t) and g(t) for ω0 = 2π, β = 0.1 and ω = 1: an irregular transient response that settles into a sinusoidal steady-state response at the driving frequency" width="1568" height="836" loading="lazy"></figure>
+<figure><img data-fig="sho-sinusoidal-response.webp" data-fig-dim="w" style="width: 500px" src="assets/notes/sho-sinusoidal-response.webp" alt="Simulated x(t) and g(t) for ω0 = 2π, β = 0.1 and ω = 1: an irregular transient response that settles into a sinusoidal steady-state response at the driving frequency" width="1568" height="836" loading="lazy"></figure>
 <p>For different values of $\beta$, plot the amplitude and the phase of the steady-state $x(t)$ versus $\omega$. That is, when the steady-state $x(t)$ is written as</p>
 <div class="eq">$$x_{\text{ss}} = A\cos(\omega t - \delta), \tag{8}$$</div>
 <p>plot $A$ and $\delta$ versus $\omega$.</p>
