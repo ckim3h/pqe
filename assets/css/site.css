@@ -141,6 +141,20 @@ h2.topic { font-size: 21px; border-bottom: 0; padding-bottom: 0; margin: 56px 0 
 .note-body .fig-pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 12px 40px; }
 .note-body .fig-pair figure { margin: 18px 0 6px; }
 .note-body figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 6px; }
+/* Code blocks: language label, copy button, syntax colors (Pygments classes) */
+.codeblock { background: var(--soft); border: 1px solid var(--rule); border-radius: 10px; margin: 14px 0 20px; }
+.code-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px 0 16px; font-size: 13px; color: var(--muted); }
+.code-copy { background: none; border: 0; padding: 4px; color: var(--muted); cursor: pointer; border-radius: 6px; line-height: 0; }
+.code-copy:hover { background: var(--rule); color: var(--ink); }
+.code-copy.done { color: #2e7d32; }
+.codeblock pre { background: none !important; margin: 0; padding: 8px 16px 14px !important; }
+.hl .k, .hl .kn, .hl .kd, .hl .kc, .hl .ow { color: #7c3aad; }      /* keywords: def, return, import, as, lambda, True */
+.hl .nf, .hl .nb { color: #2f5fb8; }                                /* function names, builtins */
+.hl .nn { color: #1a1d23; }                                         /* module names */
+.hl .mi, .hl .mf { color: #12807a; }                                /* numbers */
+.hl .s, .hl .s1, .hl .s2, .hl .sd { color: #b5541c; }               /* strings */
+.hl .c, .hl .c1, .hl .cm { color: #7b8594; }                        /* comments */
+.hl .o { color: #1a1d23; }
 .note-body pre { background: var(--soft); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
 .note-body table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
 .note-body th, .note-body td { border: 1px solid var(--rule); padding: 10px 12px; vertical-align: top; }

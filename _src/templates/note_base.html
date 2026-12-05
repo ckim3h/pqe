@@ -13,4 +13,15 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
 {% endblock %}
 {% block scripts %}
 <script src="assets/js/fig-size.js?v={{ js_ver }}"></script>
+<script>
+// Copy buttons on code blocks
+document.querySelectorAll('.code-copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var code = btn.closest('.codeblock').querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(function () {
+      btn.classList.add('done'); setTimeout(function () { btn.classList.remove('done'); }, 1500);
+    });
+  });
+});
+</script>
 {% endblock %}

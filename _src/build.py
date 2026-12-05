@@ -4,7 +4,7 @@ Usage:  python3 _src/build.py
 Reads _src/templates, _src/pages, _src/notes and _src/data, and writes the
 finished .html files to the repository root (which GitHub Pages serves).
 """
-import os, re, yaml, hashlib, json
+import os, re, yaml, hashlib, json, html as _html
 from jinja2 import Environment, FileSystemLoader
 
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -88,6 +88,22 @@ def write(fname, html):
 for fname, (key, title, desc) in PAGES.items():
     write(fname, env.get_template(fname).render(ctx, active=key, title=title, description=desc))
 
+# Code blocks written as <pre><code class="language-xxx">...</code></pre> get syntax colors
+# (Pygments, done at build time) plus a header with the language name and a copy button.
+def highlight_code(page):
+    from pygments import highlight
+    from pygments.lexers import get_lexer_by_name
+    from pygments.formatters import HtmlFormatter
+    def repl(m):
+        lang, src = m.group(1), _html.unescape(m.group(2))
+        body = highlight(src, get_lexer_by_name(lang), HtmlFormatter(nowrap=True)).rstrip("\n")
+        return ('<div class="codeblock"><div class="code-head"><span>' + lang + '</span>'
+                '<button type="button" class="code-copy" aria-label="Copy code" title="Copy">'
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+                '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>'
+                '<pre><code class="hl">' + body + '</code></pre></div>')
+    return re.sub(r'<pre><code class="language-([\w+-]+)">(.*?)</code></pre>', repl, page, flags=re.S)
+
 # Lecture note pages: _src/notes/<name>.html, first line "{# title: ... #}"
 notes_dir = os.path.join(SRC, "notes")
 if os.path.isdir(notes_dir):
@@ -107,6 +123,7 @@ if os.path.isdir(notes_dir):
             style = f' style="width: {w}px"' if w else ''
             return f'<img data-fig="{name}" data-fig-dim="w"{style} src="assets/notes/{name}"'
         html = re.sub(r'<img src="assets/notes/([^"]+)"', _fig, html)
+        html = highlight_code(html)
         write(fname, html)
 
 # Old Wix address /publications keeps working
