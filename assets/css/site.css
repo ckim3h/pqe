@@ -155,7 +155,7 @@ h2.topic { font-size: 21px; border-bottom: 0; padding-bottom: 0; margin: 56px 0 
 .hl .s, .hl .s1, .hl .s2, .hl .sd { color: #b5541c; }               /* strings */
 .hl .c, .hl .c1, .hl .cm { color: #7b8594; }                        /* comments */
 .hl .o { color: #1a1d23; }
-.note-body pre { background: var(--soft); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+.note-body pre { background: var(--soft); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 15.5px; line-height: 1.5; }
 .note-body table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
 .note-body th, .note-body td { border: 1px solid var(--rule); padding: 10px 12px; vertical-align: top; }
 .note-body th { background: var(--soft); color: var(--navy); }
