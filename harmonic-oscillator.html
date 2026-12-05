@@ -58,10 +58,8 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
 <div class="eq">$$\qquad = {\color{blue}\begin{bmatrix} \mathrm{x}_2\\ -\omega_0^2\mathrm{x}_1 - 2\beta\mathrm{x}_2 + g(t)\end{bmatrix} \equiv \begin{bmatrix} \dot{\mathrm{x}}_1\\ \dot{\mathrm{x}}_2\end{bmatrix}} \tag{5}$$</div>
 <p>In Python, Eq. (5), which expresses the derivative of $\mathbf{x}$ in terms of $\mathbf{x}$, is defined by a function. The driving term $g$ is passed as a function of time $t$.</p>
 <pre><code>def oscillator(t, x, omega_0, beta, g):
-    """Right-hand side of Eq. (5): returns [x1', x2'] for the state x = [x1, x2].
-
-    g is a function of time, g(t).
-    """
+    # Eq. (5): returns the derivative [x1', x2'] of the state x = [x1, x2]
+    # g is the driving term, given as a function of time g(t)
     return [x[1], -2 * beta * x[1] - omega_0**2 * x[0] + g(t)]</code></pre>
 <p>Copy and paste the above code, and save it as <code>oscillator.py</code>. Now, let us numerically observe how the harmonic oscillator behaves under three different types of $g(t)$.</p>
 
