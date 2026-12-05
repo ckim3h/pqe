@@ -40,9 +40,9 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
 <div class="note-body">
 <h1>Sheet resistance <span lang="ko" style="font-weight: 500">(면저항)</span></h1>
 <p>What is the resistance between point A and point B?</p>
-<figure><img src="assets/notes/sheet-1.webp" alt="A patterned ITO strip on a glass substrate, with points A and B at its two ends" width="1000" height="756" loading="lazy"></figure>
+<figure><img data-fig="sheet-1.webp" data-fig-dim="w" src="assets/notes/sheet-1.webp" alt="A patterned ITO strip on a glass substrate, with points A and B at its two ends" width="1000" height="756" loading="lazy"></figure>
 <p>Consider the resistor shown below.</p>
-<figure><img src="assets/notes/sheet-2.webp" alt="A rectangular resistor with resistivity ρ_R, thickness t, width w and length l" width="1000" height="665" loading="lazy"></figure>
+<figure><img data-fig="sheet-2.webp" data-fig-dim="w" src="assets/notes/sheet-2.webp" alt="A rectangular resistor with resistivity ρ_R, thickness t, width w and length l" width="1000" height="665" loading="lazy"></figure>
 <p>Resistance from the front face to the rear face is</p>
 <div class="eq">$$\begin{aligned} R &= \rho_{\mathrm{R}}\frac{l}{tw} = {\color{red}\frac{\rho_{\mathrm{R}}}{t}}\,{\color{blue}\frac{l}{w}}\\ &= {\color{red}R_{\mathrm{sh}}}\,{\color{blue}\frac{l}{w}}\end{aligned}$$</div>
 <p>= <span style="color: #D00">(Sheet resistance)</span> × <span style="color: #1f3fd0">(the number of squares this resistor can be cut into)</span></p>
@@ -75,6 +75,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
   });
 })();
 </script>
+<script src="assets/js/fig-size.js?v=9b4ee50e"></script>
 <!-- Visitor statistics (GoatCounter): https://ckim3h.goatcounter.com -->
 <script data-goatcounter="https://ckim3h.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!-- Visitor statistics (StatCounter, project 13375419): https://statcounter.com/p13375419/ -->

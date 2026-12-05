@@ -27,9 +27,9 @@ python3 _src/build.py
 GitHub 저장소에 이 폴더 전체를 올리고 Settings > Pages에서 main 브랜치 루트를 선택하면 됩니다.
 `pqe.snu.ac.kr` 주소를 연결하려면 학교에서 DNS를 `CNAME ckim3h.github.io`로 설정한 뒤, 저장소 Settings > Pages의 Custom domain에 `pqe.snu.ac.kr`을 넣습니다. 옛 주소 `oenl.snu.ac.kr`과 `www.oenl.snu.ac.kr`은 별도의 작은 저장소에서 새 주소로 넘겨 줍니다.
 
-## Publications 그림 크기
+## 그림 크기 (Publications, Lecture Notes)
 
-- `journals.html?size`로 열면 그림마다 크기 슬라이더가 나타납니다. 화면에서만 바뀌고 저장되지는 않습니다.
+- `journals.html?size`나 강의노트 페이지 주소 뒤에 `?size`를 붙여 열면 그림마다 크기 슬라이더가 나타납니다. 화면에서만 바뀌고 저장되지는 않습니다.
 - 맞춘 뒤 아래쪽의 "fig-sizes.json 내용 복사" 버튼을 누르면 전체 설정이 복사됩니다.
 - GitHub에서 `assets/data/fig-sizes.json`을 열어 연필 아이콘으로 내용을 통째로 바꾸고 Commit 하면, 1~2분 뒤 모든 방문자에게 반영됩니다. 빌드는 필요 없습니다.
-- 값은 그림의 최대 높이(px)입니다. 목록에 없는 그림은 기본값 320px입니다.
+- Publications 그림은 최대 높이(px, 기본 320), 강의노트 그림은 폭(px, 기본은 원래 지정된 폭)입니다. 한 파일에 모든 페이지의 그림이 함께 들어 있고, 복사 버튼은 다른 페이지 그림의 값도 그대로 포함합니다.

@@ -40,16 +40,16 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
 <div class="note-body">
 <h1>Definition of current density <span lang="ko" style="font-weight: 500">(전류밀도)</span></h1>
 <p>Consider a swarm of charged particles, each carrying charge $q_i$ and moving with velocity $\mathbf{v}_i$.</p>
-<figure><img src="assets/notes/current-swarm.webp" alt="Charged particles moving with different velocities around a sphere of volume V centered at position r" width="1000" height="554" loading="lazy"></figure>
+<figure><img data-fig="current-swarm.webp" data-fig-dim="w" src="assets/notes/current-swarm.webp" alt="Charged particles moving with different velocities around a sphere of volume V centered at position r" width="1000" height="554" loading="lazy"></figure>
 <p>The (volume) current density is defined as</p>
 <div class="eq">$$\mathbf{J} = \lim_{V\to 0}\frac{\sum_i q_i\mathbf{v}_i}{V} \tag{1}$$</div>
 
 <h2>Current through a macroscopic surface</h2>
-<figure><img src="assets/notes/current-surface.webp" alt="Current density field lines J(r) passing through a surface S, with a small red frame on the surface" width="1000" height="752" loading="lazy"></figure>
+<figure><img data-fig="current-surface.webp" data-fig-dim="w" src="assets/notes/current-surface.webp" alt="Current density field lines J(r) passing through a surface S, with a small red frame on the surface" width="1000" height="752" loading="lazy"></figure>
 <p>For simplicity, let us assume that all charged particles carry the same charge $q$ and move with the same local velocity $\mathbf{v}$. In this case, we have</p>
 <div class="eq">$$\mathbf{J} = \lim_{V\to 0}\frac{\sum_i q_i\mathbf{v}_i}{V} = \lim_{V\to 0}\frac{Nq}{V}\mathbf{v} = \rho\mathbf{v},$$</div>
 <p>where $N$ is the number of particles in volume $V$ and $\rho$ is the volume charge density. The current through the red rectangular frame with infinitesimal area $d\mathbf{a}$ can be calculated by considering a close-up view of the region near the frame:</p>
-<figure><img src="assets/notes/current-box.webp" alt="Particles moving with velocity v through a box of length vΔt ending at the frame with area vector da" width="951" height="695" loading="lazy"></figure>
+<figure><img data-fig="current-box.webp" data-fig-dim="w" src="assets/notes/current-box.webp" alt="Particles moving with velocity v through a box of length vΔt ending at the frame with area vector da" width="951" height="695" loading="lazy"></figure>
 <div class="eq">$$dI = \frac{\Delta Q}{\Delta t} = \frac{\rho\,(d\mathbf{a}\cdot\mathbf{v}\Delta t)}{\Delta t} = \rho\mathbf{v}\cdot d\mathbf{a} = \mathbf{J}\cdot d\mathbf{a}.$$</div>
 <p>The current through surface $\mathcal{S}$ is therefore</p>
 <div class="eq">$$I = \int_{\mathcal{S}} dI = \int_{\mathcal{S}}\mathbf{J}\cdot d\mathbf{a}. \tag{2}$$</div>
@@ -89,6 +89,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
   });
 })();
 </script>
+<script src="assets/js/fig-size.js?v=9b4ee50e"></script>
 <!-- Visitor statistics (GoatCounter): https://ckim3h.goatcounter.com -->
 <script data-goatcounter="https://ckim3h.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!-- Visitor statistics (StatCounter, project 13375419): https://statcounter.com/p13375419/ -->

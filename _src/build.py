@@ -65,13 +65,15 @@ journals = load("journals.yaml")
 # Version tag for site.css so browsers and caches fetch the new file after every change
 with open(os.path.join(OUT, "assets", "css", "site.css"), "rb") as f:
     CSS_VER = hashlib.md5(f.read()).hexdigest()[:8]
+with open(os.path.join(OUT, "assets", "js", "fig-size.js"), "rb") as f:
+    JS_VER = hashlib.md5(f.read()).hexdigest()[:8]
 # Per-figure heights for the Publications page (px). Edited with journals.html?size, see README.
 _fs = os.path.join(OUT, "assets", "data", "fig-sizes.json")
 FIG_SIZES = json.load(open(_fs, encoding="utf-8")) if os.path.exists(_fs) else {}
 
 ctx = dict(
     fig_sizes=FIG_SIZES,
-    nav=NAV, root="", css_ver=CSS_VER, slides=SLIDES, people=load("people.yaml"), conferences=load("conferences.yaml"),
+    nav=NAV, root="", css_ver=CSS_VER, js_ver=JS_VER, slides=SLIDES, people=load("people.yaml"), conferences=load("conferences.yaml"),
     journals_main=[p for p in journals if p.get("group", "main") == "main"],
     journals_prior=[p for p in journals if p.get("group") == "prior"],
 )
@@ -96,8 +98,16 @@ if os.path.isdir(notes_dir):
             first = f.readline()
         m = re.search(r"title:\s*(.+?)\s*#\}", first)
         t = m.group(1) if m else fname
-        write(fname, env.get_template(fname).render(ctx, active="notes", title=f"{t} | {KO}",
-                                                    description=f"Lecture note by Prof. Changsoon Kim: {t}"))
+        html = env.get_template(fname).render(ctx, active="notes", title=f"{t} | {KO}",
+                                              description=f"Lecture note by Prof. Changsoon Kim: {t}")
+        # Note figures get a size key (file name) so fig-sizes.json can set their width
+        def _fig(m):
+            name = m.group(1)
+            w = FIG_SIZES.get(name)
+            style = f' style="width: {w}px"' if w else ''
+            return f'<img data-fig="{name}" data-fig-dim="w"{style} src="assets/notes/{name}"'
+        html = re.sub(r'<img src="assets/notes/([^"]+)"', _fig, html)
+        write(fname, html)
 
 # Old Wix address /publications keeps working
 write("publications.html", '<!doctype html><meta charset="utf-8"><title>Publications</title>'

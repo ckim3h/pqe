@@ -8,9 +8,9 @@
   <div class="pfig">
     {% for f in [p.fig, p.fig2] if f %}
       {% if f.endswith('.mp4') %}
-      <video data-fig="{{ f }}"{% if fig_sizes[f] %} style="max-height: {{ fig_sizes[f] }}px"{% endif %} src="assets/video/{{ f }}" poster="assets/video/{{ f[:-4] }}.webp" autoplay muted loop playsinline preload="none" aria-label="Animated figure"></video>
+      <video data-fig="{{ f }}" data-fig-dim="h"{% if fig_sizes[f] %} style="max-height: {{ fig_sizes[f] }}px"{% endif %} src="assets/video/{{ f }}" poster="assets/video/{{ f[:-4] }}.webp" autoplay muted loop playsinline preload="none" aria-label="Animated figure"></video>
       {% else %}
-      <img data-fig="{{ f }}"{% if fig_sizes[f] %} style="max-height: {{ fig_sizes[f] }}px"{% endif %} src="assets/pub/{{ f }}" alt="Figure from the paper" loading="lazy">
+      <img data-fig="{{ f }}" data-fig-dim="h"{% if fig_sizes[f] %} style="max-height: {{ fig_sizes[f] }}px"{% endif %} src="assets/pub/{{ f }}" alt="Figure from the paper" loading="lazy">
       {% endif %}
     {% endfor %}
   </div>
@@ -33,58 +33,7 @@
 </ul>
 {% endblock %}
 {% block scripts %}
-<script>
-// Figure heights live in assets/data/fig-sizes.json ({"pub-03.webp": 260, ...}).
-// The page reads that file on load, so an edit to it on GitHub shows up without a rebuild.
-// Open journals.html?size to get a slider under each figure and a button that copies the whole file.
-(function () {
-  var DEFAULT = 320;
-  var figs = Array.prototype.slice.call(document.querySelectorAll('[data-fig]'));
-  var sizes = {};
-  function apply() {
-    figs.forEach(function (el) {
-      var h = sizes[el.dataset.fig];
-      el.style.maxHeight = (h || DEFAULT) + 'px';
-      var lab = el.parentNode.querySelector('.fs-val[data-for="' + el.dataset.fig + '"]');
-      if (lab) lab.textContent = (h || DEFAULT) + 'px';
-    });
-  }
-  fetch('assets/data/fig-sizes.json', { cache: 'no-cache' })
-    .then(function (r) { return r.ok ? r.json() : {}; })
-    .catch(function () { return {}; })
-    .then(function (d) { sizes = d || {}; apply(); if (/[?&]size\b/.test(location.search)) editor(); });
-
-  function editor() {
-    figs.forEach(function (el) {
-      var f = el.dataset.fig;
-      var box = document.createElement('div');
-      box.className = 'fs-box';
-      box.innerHTML = '<span class="fs-name">' + f + '</span>' +
-        '<input type="range" min="100" max="700" step="10">' +
-        '<span class="fs-val" data-for="' + f + '"></span>';
-      var r = box.querySelector('input');
-      r.value = sizes[f] || DEFAULT;
-      r.addEventListener('input', function () { sizes[f] = +r.value; apply(); });
-      el.parentNode.appendChild(box);
-    });
-    var bar = document.createElement('div');
-    bar.className = 'fs-bar';
-    bar.innerHTML = '<b>그림 크기 조절 모드</b> <button type="button">fig-sizes.json 내용 복사</button> <span class="fs-msg"></span>';
-    document.body.appendChild(bar);
-    document.body.style.paddingBottom = '64px';
-    bar.querySelector('button').addEventListener('click', function () {
-      var keys = Object.keys(sizes).filter(function (k) { return sizes[k] && sizes[k] !== DEFAULT; }).sort();
-      var out = {}; keys.forEach(function (k) { out[k] = sizes[k]; });
-      var text = JSON.stringify(out, null, 2) + '\n';
-      var msg = bar.querySelector('.fs-msg');
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-        .then(function () { msg.textContent = '복사했습니다 (' + keys.length + '개 그림)'; })
-        .catch(function () { window.prompt('아래 내용을 복사하세요', text); });
-    });
-    apply();
-  }
-})();
-</script>
+<script src="assets/js/fig-size.js?v={{ js_ver }}"></script>
 <script>
 // Play figure animations only when they are on screen, to keep the page light.
 (function () {

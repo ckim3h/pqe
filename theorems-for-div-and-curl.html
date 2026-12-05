@@ -40,7 +40,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
 <div class="note-body">
 <h1>The fundamental theorem for divergences <span class="muted" style="font-weight: 500">(Divergence theorem, Gauss's theorem)</span></h1>
 <figure>
-  <img src="assets/notes/purcell-divergence-theorem.webp" alt="A volume 𝒱 bounded by surface 𝒮 is divided into two parts 𝒱₁ and 𝒱₂ by a diaphragm D, and then into many small cells 𝒱ᵢ" width="1400" height="304" loading="lazy">
+  <img data-fig="purcell-divergence-theorem.webp" data-fig-dim="w" src="assets/notes/purcell-divergence-theorem.webp" alt="A volume 𝒱 bounded by surface 𝒮 is divided into two parts 𝒱₁ and 𝒱₂ by a diaphragm D, and then into many small cells 𝒱ᵢ" width="1400" height="304" loading="lazy">
   <figcaption>Images are from E. M. Purcell, <a href="https://www.amazon.com/gp/product/B00ZFM3IZW">Electricity and Magnetism</a>.</figcaption>
 </figure>
 <div class="eq">$$\oint_{\mathcal{S}}\mathbf{v}\cdot d\mathbf{a} = \oint_{\mathcal{S}_1}\mathbf{v}\cdot d\mathbf{a} + \oint_{\mathcal{S}_2}\mathbf{v}\cdot d\mathbf{a} = \sum_i^N \oint_{\mathcal{S}_i}\mathbf{v}\cdot d\mathbf{a} = \sum_i^{\color{red}\infty} \color{blue}{\underbrace{\oint_{\mathcal{S}_i}\mathbf{v}\cdot d\mathbf{a}}_{\color{red}\to\, 0}}$$</div>
@@ -50,7 +50,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
 
 <h2>The fundamental theorem for curls <span class="muted" style="font-weight: 500">(Stokes' theorem)</span></h2>
 <figure>
-  <img src="assets/notes/purcell-stokes-theorem.webp" alt="A surface 𝒮 bounded by path 𝒫 is divided by a bridge B into two loops 𝒫₁ and 𝒫₂, and then into many small patches with area vectors aᵢ" width="1400" height="276" loading="lazy">
+  <img data-fig="purcell-stokes-theorem.webp" data-fig-dim="w" src="assets/notes/purcell-stokes-theorem.webp" alt="A surface 𝒮 bounded by path 𝒫 is divided by a bridge B into two loops 𝒫₁ and 𝒫₂, and then into many small patches with area vectors aᵢ" width="1400" height="276" loading="lazy">
   <figcaption>Images are from E. M. Purcell, <a href="https://www.amazon.com/gp/product/B00ZFM3IZW">Electricity and Magnetism</a>.</figcaption>
 </figure>
 <div class="eq">$$\oint_{\mathcal{P}}\mathbf{v}\cdot d\mathbf{l} = \oint_{\mathcal{P}_1}\mathbf{v}\cdot d\mathbf{l} + \oint_{\mathcal{P}_2}\mathbf{v}\cdot d\mathbf{l} = \sum_i^N \oint_{\mathcal{P}_i}\mathbf{v}\cdot d\mathbf{l} = \sum_i^{\color{red}\infty} \color{blue}{\underbrace{\oint_{\mathcal{P}_i}\mathbf{v}\cdot d\mathbf{l}}_{\color{red}\to\, 0}}$$</div>
@@ -84,6 +84,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
   });
 })();
 </script>
+<script src="assets/js/fig-size.js?v=9b4ee50e"></script>
 <!-- Visitor statistics (GoatCounter): https://ckim3h.goatcounter.com -->
 <script data-goatcounter="https://ckim3h.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!-- Visitor statistics (StatCounter, project 13375419): https://statcounter.com/p13375419/ -->

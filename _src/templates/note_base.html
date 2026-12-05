@@ -11,3 +11,6 @@ window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' 
 {% block note %}{% endblock %}
 </div>
 {% endblock %}
+{% block scripts %}
+<script src="assets/js/fig-size.js?v={{ js_ver }}"></script>
+{% endblock %}
