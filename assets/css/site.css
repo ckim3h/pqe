@@ -138,6 +138,8 @@ h2.topic { font-size: 21px; border-bottom: 0; padding-bottom: 0; margin: 56px 0 
 .note-body .eq { overflow-x: auto; margin: 12px 0 18px; }
 .note-body figure { margin: 18px 0; }
 .note-body figure img { margin: 0 auto; }
+.note-body .fig-pair { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 12px 40px; }
+.note-body .fig-pair figure { margin: 18px 0 6px; }
 .note-body figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 6px; }
 .note-body pre { background: var(--soft); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
 .note-body table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
