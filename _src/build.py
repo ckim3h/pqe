@@ -12,7 +12,7 @@ OUT = os.path.dirname(SRC)
 KO = "서울대학교 광자·양자 공학 연구실"
 
 NAV = [
-    ("index.html", "Welcome", "home"),
+    ("./", "Welcome", "home"),
     ("research.html", "Research", "research"),
     ("people.html", "People", "people"),
     ("journals.html", "Publications", "pubs"),
