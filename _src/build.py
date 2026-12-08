@@ -138,7 +138,7 @@ write("contact.html", '<!doctype html><meta charset="utf-8"><title>People</title
 
 # sitemap.xml for Google Search Console (redirect stubs are left out).
 # Change SITE_URL when the site moves to its own domain.
-SITE_URL = "https://ckim3h.github.io/pqe/"
+SITE_URL = "https://pqe.snu.ac.kr/"
 _pages = [p for p in PAGES] + ([f for f in sorted(os.listdir(notes_dir))
           if f.endswith(".html") and not f.startswith("_")] if os.path.isdir(notes_dir) else [])
 _urls = "".join(f"  <url><loc>{SITE_URL}{'' if p == 'index.html' else p}</loc></url>\n" for p in _pages)
