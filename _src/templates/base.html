@@ -6,6 +6,7 @@
   <meta name="format-detection" content="telephone=no">
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
 <link rel="icon" type="image/png" sizes="96x96" href="{{ root }}assets/img/favicon-96.png">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ root }}assets/img/favicon.png?v=2">
   <link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">

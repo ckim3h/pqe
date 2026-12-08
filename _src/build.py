@@ -71,6 +71,11 @@ with open(os.path.join(OUT, "assets", "js", "fig-size.js"), "rb") as f:
 _fs = os.path.join(OUT, "assets", "data", "fig-sizes.json")
 FIG_SIZES = json.load(open(_fs, encoding="utf-8")) if os.path.exists(_fs) else {}
 
+# Site address: used for canonical links and sitemap.xml
+SITE_URL = "https://pqe.snu.ac.kr/"
+def canon(fname):
+    return SITE_URL + ("" if fname == "index.html" else fname)
+
 ctx = dict(
     fig_sizes=FIG_SIZES,
     nav=NAV, root="", css_ver=CSS_VER, js_ver=JS_VER, slides=SLIDES, people=load("people.yaml"), conferences=load("conferences.yaml"),
@@ -86,7 +91,7 @@ def write(fname, html):
 
 
 for fname, (key, title, desc) in PAGES.items():
-    write(fname, env.get_template(fname).render(ctx, active=key, title=title, description=desc))
+    write(fname, env.get_template(fname).render(ctx, active=key, title=title, description=desc, canonical=canon(fname)))
 
 # Code blocks written as <pre><code class="language-xxx">...</code></pre> get syntax colors
 # (Pygments, done at build time) plus a header with the language name and a copy button.
@@ -115,7 +120,8 @@ if os.path.isdir(notes_dir):
         m = re.search(r"title:\s*(.+?)\s*#\}", first)
         t = m.group(1) if m else fname
         html = env.get_template(fname).render(ctx, active="notes", title=f"{t} | {KO}",
-                                              description=f"Lecture note by Prof. Changsoon Kim: {t}")
+                                              description=f"Lecture note by Prof. Changsoon Kim: {t}",
+                                              canonical=canon(fname))
         # Note figures get a size key (file name) so fig-sizes.json can set their width
         def _fig(m):
             name = m.group(1)
@@ -128,17 +134,15 @@ if os.path.isdir(notes_dir):
 
 # Old Wix address /publications keeps working
 write("publications.html", '<!doctype html><meta charset="utf-8"><title>Publications</title>'
-      '<meta http-equiv="refresh" content="0; url=journals.html"><link rel="canonical" href="journals.html">'
+      '<meta http-equiv="refresh" content="0; url=journals.html"><link rel="canonical" href="' + canon("journals.html") + '">'
       '<a href="journals.html">Publications</a>')
 
 # The Contact page was retired; old links go to People
 write("contact.html", '<!doctype html><meta charset="utf-8"><title>People</title>'
-      '<meta http-equiv="refresh" content="0; url=people.html"><link rel="canonical" href="people.html">'
+      '<meta http-equiv="refresh" content="0; url=people.html"><link rel="canonical" href="' + canon("people.html") + '">'
       '<a href="people.html">People</a>')
 
 # sitemap.xml for Google Search Console (redirect stubs are left out).
-# Change SITE_URL when the site moves to its own domain.
-SITE_URL = "https://pqe.snu.ac.kr/"
 _pages = [p for p in PAGES] + ([f for f in sorted(os.listdir(notes_dir))
           if f.endswith(".html") and not f.startswith("_")] if os.path.isdir(notes_dir) else [])
 _urls = "".join(f"  <url><loc>{SITE_URL}{'' if p == 'index.html' else p}</loc></url>\n" for p in _pages)
